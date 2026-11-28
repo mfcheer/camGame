@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512" role="img" aria-label="saturday">
+  <title>saturday</title>
+  <defs>
+    <linearGradient id="hdr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4819B"/>
+      <stop offset="1" stop-color="#CF516F"/>
+    </linearGradient>
+    <linearGradient id="num" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EE708D"/>
+      <stop offset="1" stop-color="#BE4260"/>
+    </linearGradient>
+    <clipPath id="card-clip">
+      <rect x="38" y="46" width="180" height="176" rx="26"/>
+    </clipPath>
+    <filter id="shadow" x="-20%" y="-20%" width="145%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="3.5" flood-color="#294b39" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <!-- Calendar body -->
+    <rect x="38" y="46" width="180" height="176" rx="26" fill="#FFF7F9"/>
+    <!-- Colored header clipped to rounded top -->
+    <g clip-path="url(#card-clip)">
+      <rect x="38" y="46" width="180" height="56" fill="url(#hdr)"/>
+      <rect x="38" y="99" width="180" height="3.5" fill="#55706c" opacity=".35"/>
+    </g>
+    <!-- Card outline -->
+    <rect x="38" y="46" width="180" height="176" rx="26" fill="none" stroke="#55706c" stroke-width="3.5"/>
+    <!-- Binder ring holes -->
+    <circle cx="84" cy="60" r="6" fill="#465D5A"/>
+    <circle cx="172" cy="60" r="6" fill="#465D5A"/>
+    <!-- Spiral binder rings -->
+    <rect x="77" y="25" width="14" height="36" rx="7" fill="#F2F6F5" stroke="#55706c" stroke-width="3"/>
+    <rect x="165" y="25" width="14" height="36" rx="7" fill="#F2F6F5" stroke="#55706c" stroke-width="3"/>
+    <!-- Day abbreviation in header -->
+    <text x="128" y="87" text-anchor="middle" font-family="Arial Rounded MT Bold,Trebuchet MS,Arial,sans-serif" font-weight="900" font-size="29" letter-spacing="2.5" fill="#FFFFFF">SAT</text>
+    <!-- Subtle weekday numeral -->
+    <text x="128" y="176" text-anchor="middle" font-family="Arial Rounded MT Bold,Trebuchet MS,Arial,sans-serif" font-weight="900" font-size="92" fill="url(#num)" stroke="#55706c" stroke-width="2.2" paint-order="stroke fill">6</text>
+    <g fill="#FFD166" stroke="#D18A28" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M188 122l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1Z"/>
+      <circle cx="67" cy="148" r="5" fill="#F9B4C4" stroke="#D16E85"/>
+    </g>
+    <!-- 7-day progress indicator -->
+    <circle cx="62" cy="200" r="5.5" fill="#DCE6EA" stroke="#9EB2BA" stroke-width="1.6"/><circle cx="84" cy="200" r="5.5" fill="#DCE6EA" stroke="#9EB2BA" stroke-width="1.6"/><circle cx="106" cy="200" r="5.5" fill="#DCE6EA" stroke="#9EB2BA" stroke-width="1.6"/><circle cx="128" cy="200" r="5.5" fill="#DCE6EA" stroke="#9EB2BA" stroke-width="1.6"/><circle cx="150" cy="200" r="5.5" fill="#DCE6EA" stroke="#9EB2BA" stroke-width="1.6"/><rect x="163" y="192" width="18" height="16" rx="7" fill="#EB6B88" stroke="#55706c" stroke-width="2.2"/><circle cx="194" cy="200" r="5.5" fill="#F7D7DF" stroke="#C792A0" stroke-width="1.6"/>
+  </g>
+</svg>

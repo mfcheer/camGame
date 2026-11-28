@@ -7,9 +7,10 @@ import {FRUITS_WORDS} from './fruitsVocabulary.js';
 import {DRINKS_WORDS} from './drinksVocabulary.js';
 import {COMPLEMENTARY_WORDS} from './complementaryVocabulary.js';
 import {NEXT_WORDS} from './nextVocabulary.js';
+import {WEEKDAYS_WORDS} from './weekdaysVocabulary.js';
 
 /**
- * 少儿英语启蒙单词库：现有主题 + 幼儿园绘本词汇 + 香甜水果词汇 + 好喝饮料词汇 + 全分类日常补全词汇
+ * 少儿英语启蒙单词库：现有主题 + 幼儿园绘本词汇 + 香甜水果词汇 + 好喝饮料词汇 + 全分类日常补全词汇 + 星期词汇
  * 分类涵盖：
  * 1. 教室与文具 (school): chair, table, pencil, book, crayon, teacher, computer, eraser, ruler, schoolbag, scissors, clock, glue
  * 2. 基础颜色 (colors): red, yellow, blue, green, purple, orange, pink, white, black, brown, gold
@@ -21,6 +22,7 @@ import {NEXT_WORDS} from './nextVocabulary.js';
  * 8. 动物朋友 (animals): 原生动物与绘本动物探索
  * 9. 身体部位 (body): face, eye, ear, mouth, nose, hair, elbow, hand, foot, tooth
  * 10. 生活发现 (everyday): egg, envelope, cup, mooncake, weather, happy, bowl, spoon, bed, shoe
+ * 11. 认识星期 (weekdays): monday, tuesday, wednesday, thursday, friday, saturday, sunday
  */
 
 export function resolveAssetUrl(urlPath) {
@@ -379,7 +381,7 @@ const BASE_WORDS_LIST = [
   }
 ];
 
-export const WORDS_LIST = mergeVocabulary(BASE_WORDS_LIST, STORYBOOK_WORDS, CLASSROOM_WORDS, EXPANDED_WORDS, FRUITS_WORDS, DRINKS_WORDS, COMPLEMENTARY_WORDS, NEXT_WORDS);
+export const WORDS_LIST = mergeVocabulary(BASE_WORDS_LIST, STORYBOOK_WORDS, CLASSROOM_WORDS, EXPANDED_WORDS, FRUITS_WORDS, DRINKS_WORDS, COMPLEMENTARY_WORDS, NEXT_WORDS, WEEKDAYS_WORDS);
 
 export const WORDS_MAP = new Map(WORDS_LIST.map(w => [w.id, w]));
 const CONTENT_MAP=new Map([...WORDS_LIST,...LEARNING_PHRASES].map(w=>[w.id,w]));

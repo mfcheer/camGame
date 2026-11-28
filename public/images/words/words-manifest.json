@@ -2681,5 +2681,166 @@
     "accent": "#E5B654",
     "aliases": [],
     "sources": []
+  },
+  {
+    "id": "monday",
+    "word": "monday",
+    "zh": "星期一",
+    "category": "weekdays",
+    "image": "/images/words/learning/monday.svg",
+    "bubbleImage": "/images/words/learning/monday.svg",
+    "svg": "/images/words/learning/monday.svg",
+    "bubbleSvg": "/images/words/learning/monday.svg",
+    "audio": "/audio/words/monday.mp3",
+    "reviewAudio": "/audio/words/review/monday.mp3",
+    "accent": "#4A90D9",
+    "aliases": [
+      "mondays"
+    ],
+    "sources": [
+      {
+        "bookId": "weekdays-discovery",
+        "form": "monday",
+        "kind": "common-weekdays"
+      }
+    ]
+  },
+  {
+    "id": "tuesday",
+    "word": "tuesday",
+    "zh": "星期二",
+    "category": "weekdays",
+    "image": "/images/words/learning/tuesday.svg",
+    "bubbleImage": "/images/words/learning/tuesday.svg",
+    "svg": "/images/words/learning/tuesday.svg",
+    "bubbleSvg": "/images/words/learning/tuesday.svg",
+    "audio": "/audio/words/tuesday.mp3",
+    "reviewAudio": "/audio/words/review/tuesday.mp3",
+    "accent": "#3FB89D",
+    "aliases": [
+      "tuesdays"
+    ],
+    "sources": [
+      {
+        "bookId": "weekdays-discovery",
+        "form": "tuesday",
+        "kind": "common-weekdays"
+      }
+    ]
+  },
+  {
+    "id": "wednesday",
+    "word": "wednesday",
+    "zh": "星期三",
+    "category": "weekdays",
+    "image": "/images/words/learning/wednesday.svg",
+    "bubbleImage": "/images/words/learning/wednesday.svg",
+    "svg": "/images/words/learning/wednesday.svg",
+    "bubbleSvg": "/images/words/learning/wednesday.svg",
+    "audio": "/audio/words/wednesday.mp3",
+    "reviewAudio": "/audio/words/review/wednesday.mp3",
+    "accent": "#58BA6F",
+    "aliases": [
+      "wednesdays"
+    ],
+    "sources": [
+      {
+        "bookId": "weekdays-discovery",
+        "form": "wednesday",
+        "kind": "common-weekdays"
+      }
+    ]
+  },
+  {
+    "id": "thursday",
+    "word": "thursday",
+    "zh": "星期四",
+    "category": "weekdays",
+    "image": "/images/words/learning/thursday.svg",
+    "bubbleImage": "/images/words/learning/thursday.svg",
+    "svg": "/images/words/learning/thursday.svg",
+    "bubbleSvg": "/images/words/learning/thursday.svg",
+    "audio": "/audio/words/thursday.mp3",
+    "reviewAudio": "/audio/words/review/thursday.mp3",
+    "accent": "#F3A83B",
+    "aliases": [
+      "thursdays"
+    ],
+    "sources": [
+      {
+        "bookId": "weekdays-discovery",
+        "form": "thursday",
+        "kind": "common-weekdays"
+      }
+    ]
+  },
+  {
+    "id": "friday",
+    "word": "friday",
+    "zh": "星期五",
+    "category": "weekdays",
+    "image": "/images/words/learning/friday.svg",
+    "bubbleImage": "/images/words/learning/friday.svg",
+    "svg": "/images/words/learning/friday.svg",
+    "bubbleSvg": "/images/words/learning/friday.svg",
+    "audio": "/audio/words/friday.mp3",
+    "reviewAudio": "/audio/words/review/friday.mp3",
+    "accent": "#EE7E4E",
+    "aliases": [
+      "fridays"
+    ],
+    "sources": [
+      {
+        "bookId": "weekdays-discovery",
+        "form": "friday",
+        "kind": "common-weekdays"
+      }
+    ]
+  },
+  {
+    "id": "saturday",
+    "word": "saturday",
+    "zh": "星期六",
+    "category": "weekdays",
+    "image": "/images/words/learning/saturday.svg",
+    "bubbleImage": "/images/words/learning/saturday.svg",
+    "svg": "/images/words/learning/saturday.svg",
+    "bubbleSvg": "/images/words/learning/saturday.svg",
+    "audio": "/audio/words/saturday.mp3",
+    "reviewAudio": "/audio/words/review/saturday.mp3",
+    "accent": "#EB6B88",
+    "aliases": [
+      "saturdays"
+    ],
+    "sources": [
+      {
+        "bookId": "weekdays-discovery",
+        "form": "saturday",
+        "kind": "common-weekdays"
+      }
+    ]
+  },
+  {
+    "id": "sunday",
+    "word": "sunday",
+    "zh": "星期日",
+    "category": "weekdays",
+    "image": "/images/words/learning/sunday.svg",
+    "bubbleImage": "/images/words/learning/sunday.svg",
+    "svg": "/images/words/learning/sunday.svg",
+    "bubbleSvg": "/images/words/learning/sunday.svg",
+    "audio": "/audio/words/sunday.mp3",
+    "reviewAudio": "/audio/words/review/sunday.mp3",
+    "accent": "#9D74D8",
+    "aliases": [
+      "sundays"
+    ],
+    "sources": [
+      {
+        "bookId": "weekdays-discovery",
+        "form": "sunday",
+        "kind": "common-weekdays"
+      }
+    ]
   }
 ]

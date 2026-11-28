@@ -1,7 +1,7 @@
 import {mountContentMotion} from './contentMotion.js';
 import {LEARNING_PHRASES} from './learningPhrases.js';
 import {WORDS_LIST,resolveAssetUrl} from './wordsConfig.js';
-export const WORD_CATEGORIES=[['all','全部'],['fruits','香甜水果'],['drinks','好喝饮料'],['toys','玩具乐园'],['school','小小教室'],['colors','彩虹颜色'],['shapes','形状积木'],['numbers','数数乐园'],['two_book','绘本朋友'],['animals','动物朋友'],['body','身体部位'],['everyday','生活发现']];
+export const WORD_CATEGORIES=[['all','全部'],['fruits','香甜水果'],['drinks','好喝饮料'],['toys','玩具乐园'],['school','小小教室'],['colors','彩虹颜色'],['shapes','形状积木'],['numbers','数数乐园'],['weekdays','认识星期'],['two_book','绘本朋友'],['animals','动物朋友'],['body','身体部位'],['everyday','生活发现']];
 // Picture-book animals remain in their story theme during play, but are also
 // discoverable alongside the other animals in the library.
 const extraLibraryCategories={animals:new Set(['bee','fish','bird','cat','dog','cow','horse']),numbers:new Set(['one','two'])};
@@ -10,6 +10,10 @@ export function libraryWords(category='all'){
   const words=WORDS_LIST.filter(w=>category==='all'||w.category===category||extraLibraryCategories[category]?.has(w.id));
   if(category==='numbers'){
     const order=['one','two','three','four','five'];
+    return words.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+  }
+  if(category==='weekdays'){
+    const order=['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
     return words.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
   }
   return words;
@@ -36,7 +40,7 @@ export class WordLibrary {
     const grid=el('div','word-library-grid');grid.setAttribute('aria-label','单词图片列表');
     const footer=el('footer','word-library-footer'),status=el('span','word-library-status','选一张喜欢的卡片吧');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
     const sound=el('button','word-library-sound');sound.type='button';sound.addEventListener('click',()=>{if(this.audio?.recoveryNeeded&&!this.audio.isMuted){this.audio.recoverFromGesture?.({rebuild:true});if(this.lastWord&&this.lastCard?.isConnected)this.playWord(this.lastWord,this.lastCard);return;}this.stopPlayback();this.audio?.toggleMute?.();this.onMuteChange();this.updateSound();});
-    footer.append(status,sound);panel.append(header,types,filters,grid,footer);overlay.appendChild(panel);document.body.appendChild(overlay);
+    footer.append(status,sound);panel.append(header,types,filters,grid,footer);overlay.append(panel);document.body.appendChild(overlay);
     Object.assign(this,{overlay,panel,grid,filters,status,sound});this.updateSound();this.renderWords();
     this.keyHandler=e=>{
       if(e.key==='Escape'){e.preventDefault();e.stopPropagation();this.close();return;}

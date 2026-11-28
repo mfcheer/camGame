@@ -30,9 +30,9 @@ function createCamera(w = 1280, h = 720) {
   return camera;
 }
 
-test('1. 单词配置与 126 个图案/中英双语发音资源完整性验证', () => {
-  assert.equal(WORDS_LIST.length, 126, 'WORDS_LIST 应包含 126 个单词');
-  assert.equal(WORDS_MAP.size, 126, 'WORDS_MAP 应索引全部 126 个单词');
+test('1. 单词配置与 133 个图案/中英双语发音资源完整性验证', () => {
+  assert.equal(WORDS_LIST.length, 133, 'WORDS_LIST 应包含 133 个单词');
+  assert.equal(WORDS_MAP.size, 133, 'WORDS_MAP 应索引全部 133 个单词');
 
   // 验证每个指定单词均存在
   for (const id of EXPECTED_WORDS) {
@@ -76,6 +76,7 @@ test('1. 单词配置与 126 个图案/中英双语发音资源完整性验证',
   assert.equal(categories.fruits, 12);
   assert.equal(categories.numbers, 3);
   assert.equal(categories.drinks, 8);
+  assert.equal(categories.weekdays, 7);
 
   // 验证随机抽取与排除机制
   const sample1 = getRandomWord();

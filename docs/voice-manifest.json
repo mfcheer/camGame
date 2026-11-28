@@ -10884,5 +10884,467 @@
         "sha256": "4290d61940f6416cda638c4e6e9bfbb2af4082977db6c1fc8bc48d330814e546"
       }
     ]
+  },
+  {
+    "kind": "zh-words",
+    "id": "monday",
+    "text": "星期一",
+    "zh": "星期一",
+    "profile": {
+      "model": "hexgrad/Kokoro-82M",
+      "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "kokoro_version": "0.9.4",
+      "language": "a",
+      "voice": "af_heart",
+      "speed": 0.92,
+      "model_sample_rate": 24000,
+      "head_silence_seconds": 0.1,
+      "tail_silence_seconds": 0.18,
+      "output_sample_rate": 44100,
+      "output_bitrate": "128k",
+      "master_filter": "loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
+      "chinese_voice": "Tingting",
+      "chinese_rate": 210,
+      "end_chinese_language": "z",
+      "end_chinese_voice": "zf_xiaoxiao",
+      "end_chinese_speed": 0.95
+    },
+    "assets": [
+      {
+        "path": "public/audio/words/zh/monday.mp3",
+        "sha256": "9140e9dff3789f945908cd6189130c7df91a4178c60a0505d3e5c38b109bcfb3"
+      }
+    ]
+  },
+  {
+    "kind": "zh-words",
+    "id": "tuesday",
+    "text": "星期二",
+    "zh": "星期二",
+    "profile": {
+      "model": "hexgrad/Kokoro-82M",
+      "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "kokoro_version": "0.9.4",
+      "language": "a",
+      "voice": "af_heart",
+      "speed": 0.92,
+      "model_sample_rate": 24000,
+      "head_silence_seconds": 0.1,
+      "tail_silence_seconds": 0.18,
+      "output_sample_rate": 44100,
+      "output_bitrate": "128k",
+      "master_filter": "loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
+      "chinese_voice": "Tingting",
+      "chinese_rate": 210,
+      "end_chinese_language": "z",
+      "end_chinese_voice": "zf_xiaoxiao",
+      "end_chinese_speed": 0.95
+    },
+    "assets": [
+      {
+        "path": "public/audio/words/zh/tuesday.mp3",
+        "sha256": "465de93091857682d6c6f2890ea8e1dfed86c03d64877f94578efbc4f8e822f2"
+      }
+    ]
+  },
+  {
+    "kind": "zh-words",
+    "id": "wednesday",
+    "text": "星期三",
+    "zh": "星期三",
+    "profile": {
+      "model": "hexgrad/Kokoro-82M",
+      "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "kokoro_version": "0.9.4",
+      "language": "a",
+      "voice": "af_heart",
+      "speed": 0.92,
+      "model_sample_rate": 24000,
+      "head_silence_seconds": 0.1,
+      "tail_silence_seconds": 0.18,
+      "output_sample_rate": 44100,
+      "output_bitrate": "128k",
+      "master_filter": "loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
+      "chinese_voice": "Tingting",
+      "chinese_rate": 210,
+      "end_chinese_language": "z",
+      "end_chinese_voice": "zf_xiaoxiao",
+      "end_chinese_speed": 0.95
+    },
+    "assets": [
+      {
+        "path": "public/audio/words/zh/wednesday.mp3",
+        "sha256": "26177f50a4cd0dc0a7574485208ef96522f36ac92345a0eea1ba8306fb9bf657"
+      }
+    ]
+  },
+  {
+    "kind": "zh-words",
+    "id": "thursday",
+    "text": "星期四",
+    "zh": "星期四",
+    "profile": {
+      "model": "hexgrad/Kokoro-82M",
+      "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "kokoro_version": "0.9.4",
+      "language": "a",
+      "voice": "af_heart",
+      "speed": 0.92,
+      "model_sample_rate": 24000,
+      "head_silence_seconds": 0.1,
+      "tail_silence_seconds": 0.18,
+      "output_sample_rate": 44100,
+      "output_bitrate": "128k",
+      "master_filter": "loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
+      "chinese_voice": "Tingting",
+      "chinese_rate": 210,
+      "end_chinese_language": "z",
+      "end_chinese_voice": "zf_xiaoxiao",
+      "end_chinese_speed": 0.95
+    },
+    "assets": [
+      {
+        "path": "public/audio/words/zh/thursday.mp3",
+        "sha256": "242ff34d1e34ef0adc9070ff850d5962830031d3c1f26aec73faeec9b17daa2f"
+      }
+    ]
+  },
+  {
+    "kind": "zh-words",
+    "id": "friday",
+    "text": "星期五",
+    "zh": "星期五",
+    "profile": {
+      "model": "hexgrad/Kokoro-82M",
+      "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "kokoro_version": "0.9.4",
+      "language": "a",
+      "voice": "af_heart",
+      "speed": 0.92,
+      "model_sample_rate": 24000,
+      "head_silence_seconds": 0.1,
+      "tail_silence_seconds": 0.18,
+      "output_sample_rate": 44100,
+      "output_bitrate": "128k",
+      "master_filter": "loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
+      "chinese_voice": "Tingting",
+      "chinese_rate": 210,
+      "end_chinese_language": "z",
+      "end_chinese_voice": "zf_xiaoxiao",
+      "end_chinese_speed": 0.95
+    },
+    "assets": [
+      {
+        "path": "public/audio/words/zh/friday.mp3",
+        "sha256": "26328ad11fc735cfbb221ca9a13addebfbdc070c148c3f6abb13cbe3cde9b6c7"
+      }
+    ]
+  },
+  {
+    "kind": "zh-words",
+    "id": "saturday",
+    "text": "星期六",
+    "zh": "星期六",
+    "profile": {
+      "model": "hexgrad/Kokoro-82M",
+      "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "kokoro_version": "0.9.4",
+      "language": "a",
+      "voice": "af_heart",
+      "speed": 0.92,
+      "model_sample_rate": 24000,
+      "head_silence_seconds": 0.1,
+      "tail_silence_seconds": 0.18,
+      "output_sample_rate": 44100,
+      "output_bitrate": "128k",
+      "master_filter": "loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
+      "chinese_voice": "Tingting",
+      "chinese_rate": 210,
+      "end_chinese_language": "z",
+      "end_chinese_voice": "zf_xiaoxiao",
+      "end_chinese_speed": 0.95
+    },
+    "assets": [
+      {
+        "path": "public/audio/words/zh/saturday.mp3",
+        "sha256": "4e373c956eed57f31f7ac5c76945bc5402475d7c10d07bb5f47fda547325b3c8"
+      }
+    ]
+  },
+  {
+    "kind": "zh-words",
+    "id": "sunday",
+    "text": "星期日",
+    "zh": "星期日",
+    "profile": {
+      "model": "hexgrad/Kokoro-82M",
+      "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "kokoro_version": "0.9.4",
+      "language": "a",
+      "voice": "af_heart",
+      "speed": 0.92,
+      "model_sample_rate": 24000,
+      "head_silence_seconds": 0.1,
+      "tail_silence_seconds": 0.18,
+      "output_sample_rate": 44100,
+      "output_bitrate": "128k",
+      "master_filter": "loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
+      "chinese_voice": "Tingting",
+      "chinese_rate": 210,
+      "end_chinese_language": "z",
+      "end_chinese_voice": "zf_xiaoxiao",
+      "end_chinese_speed": 0.95
+    },
+    "assets": [
+      {
+        "path": "public/audio/words/zh/sunday.mp3",
+        "sha256": "2ffaee781ac8fadd2b9fd98ac89ea57de204a2cbaae6ec8547a4ef79de3f3516"
+      }
+    ]
+  },
+  {
+    "kind": "words",
+    "id": "monday",
+    "text": "monday",
+    "zh": "星期一",
+    "profile": {
+      "model": "hexgrad/Kokoro-82M",
+      "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "kokoro_version": "0.9.4",
+      "language": "a",
+      "voice": "af_heart",
+      "speed": 0.92,
+      "model_sample_rate": 24000,
+      "head_silence_seconds": 0.1,
+      "tail_silence_seconds": 0.18,
+      "output_sample_rate": 44100,
+      "output_bitrate": "128k",
+      "master_filter": "loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
+      "chinese_voice": "Tingting",
+      "chinese_rate": 210,
+      "end_chinese_language": "z",
+      "end_chinese_voice": "zf_xiaoxiao",
+      "end_chinese_speed": 0.95
+    },
+    "assets": [
+      {
+        "path": "public/audio/words/monday.mp3",
+        "sha256": "064dee9ef732a22fdd6219eac59fa254f633a108a96537184389eebae0d1a903"
+      },
+      {
+        "path": "public/audio/words/review/monday.mp3",
+        "sha256": "5d74b9dbe1a51426d81596960ef2537692ee30a27da05389300ec5fbcef323a1"
+      }
+    ]
+  },
+  {
+    "kind": "words",
+    "id": "tuesday",
+    "text": "tuesday",
+    "zh": "星期二",
+    "profile": {
+      "model": "hexgrad/Kokoro-82M",
+      "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "kokoro_version": "0.9.4",
+      "language": "a",
+      "voice": "af_heart",
+      "speed": 0.92,
+      "model_sample_rate": 24000,
+      "head_silence_seconds": 0.1,
+      "tail_silence_seconds": 0.18,
+      "output_sample_rate": 44100,
+      "output_bitrate": "128k",
+      "master_filter": "loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
+      "chinese_voice": "Tingting",
+      "chinese_rate": 210,
+      "end_chinese_language": "z",
+      "end_chinese_voice": "zf_xiaoxiao",
+      "end_chinese_speed": 0.95
+    },
+    "assets": [
+      {
+        "path": "public/audio/words/tuesday.mp3",
+        "sha256": "4c79ec6423170db92dce6bbbb7b28e58007feb44e358ac5be07802063b6a8eaf"
+      },
+      {
+        "path": "public/audio/words/review/tuesday.mp3",
+        "sha256": "128e1cabe7d3b1e1aae8f528ec94834d3b888c0d128625a3885d3dc4e54ee69b"
+      }
+    ]
+  },
+  {
+    "kind": "words",
+    "id": "wednesday",
+    "text": "wednesday",
+    "zh": "星期三",
+    "profile": {
+      "model": "hexgrad/Kokoro-82M",
+      "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "kokoro_version": "0.9.4",
+      "language": "a",
+      "voice": "af_heart",
+      "speed": 0.92,
+      "model_sample_rate": 24000,
+      "head_silence_seconds": 0.1,
+      "tail_silence_seconds": 0.18,
+      "output_sample_rate": 44100,
+      "output_bitrate": "128k",
+      "master_filter": "loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
+      "chinese_voice": "Tingting",
+      "chinese_rate": 210,
+      "end_chinese_language": "z",
+      "end_chinese_voice": "zf_xiaoxiao",
+      "end_chinese_speed": 0.95
+    },
+    "assets": [
+      {
+        "path": "public/audio/words/wednesday.mp3",
+        "sha256": "7d107f79ea83ff156f421867fcf92bba30396228336e0555d37cb7f19d56fdf5"
+      },
+      {
+        "path": "public/audio/words/review/wednesday.mp3",
+        "sha256": "37cba2f45893dd756b4a628c745728ce9a327765b62bf9bb13d34e8c8d9892d2"
+      }
+    ]
+  },
+  {
+    "kind": "words",
+    "id": "thursday",
+    "text": "thursday",
+    "zh": "星期四",
+    "profile": {
+      "model": "hexgrad/Kokoro-82M",
+      "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "kokoro_version": "0.9.4",
+      "language": "a",
+      "voice": "af_heart",
+      "speed": 0.92,
+      "model_sample_rate": 24000,
+      "head_silence_seconds": 0.1,
+      "tail_silence_seconds": 0.18,
+      "output_sample_rate": 44100,
+      "output_bitrate": "128k",
+      "master_filter": "loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
+      "chinese_voice": "Tingting",
+      "chinese_rate": 210,
+      "end_chinese_language": "z",
+      "end_chinese_voice": "zf_xiaoxiao",
+      "end_chinese_speed": 0.95
+    },
+    "assets": [
+      {
+        "path": "public/audio/words/thursday.mp3",
+        "sha256": "a680716b6921fed8dd13a12631cc4660a810b1ee017d65988f36d6c4621dbd61"
+      },
+      {
+        "path": "public/audio/words/review/thursday.mp3",
+        "sha256": "9cf4841193a1edff78f2dc2f95ba90a0dbf160357ae670b78438259409fa1708"
+      }
+    ]
+  },
+  {
+    "kind": "words",
+    "id": "friday",
+    "text": "friday",
+    "zh": "星期五",
+    "profile": {
+      "model": "hexgrad/Kokoro-82M",
+      "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "kokoro_version": "0.9.4",
+      "language": "a",
+      "voice": "af_heart",
+      "speed": 0.92,
+      "model_sample_rate": 24000,
+      "head_silence_seconds": 0.1,
+      "tail_silence_seconds": 0.18,
+      "output_sample_rate": 44100,
+      "output_bitrate": "128k",
+      "master_filter": "loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
+      "chinese_voice": "Tingting",
+      "chinese_rate": 210,
+      "end_chinese_language": "z",
+      "end_chinese_voice": "zf_xiaoxiao",
+      "end_chinese_speed": 0.95
+    },
+    "assets": [
+      {
+        "path": "public/audio/words/friday.mp3",
+        "sha256": "6017e000db2c2dbde6027463768282e95895e7c0e9f0c1a10da50a605446a965"
+      },
+      {
+        "path": "public/audio/words/review/friday.mp3",
+        "sha256": "bb69ce444aaf40a46582f64ab5d8bc6ac05836137d44e453d73f229ed391a050"
+      }
+    ]
+  },
+  {
+    "kind": "words",
+    "id": "saturday",
+    "text": "saturday",
+    "zh": "星期六",
+    "profile": {
+      "model": "hexgrad/Kokoro-82M",
+      "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "kokoro_version": "0.9.4",
+      "language": "a",
+      "voice": "af_heart",
+      "speed": 0.92,
+      "model_sample_rate": 24000,
+      "head_silence_seconds": 0.1,
+      "tail_silence_seconds": 0.18,
+      "output_sample_rate": 44100,
+      "output_bitrate": "128k",
+      "master_filter": "loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
+      "chinese_voice": "Tingting",
+      "chinese_rate": 210,
+      "end_chinese_language": "z",
+      "end_chinese_voice": "zf_xiaoxiao",
+      "end_chinese_speed": 0.95
+    },
+    "assets": [
+      {
+        "path": "public/audio/words/saturday.mp3",
+        "sha256": "64d758fa18523ecbf2ef3c07e90c812f6eaf966681e23a4ebbfd833cbed58a43"
+      },
+      {
+        "path": "public/audio/words/review/saturday.mp3",
+        "sha256": "cc54ae6d9665e9ffdaf40d2ff09f1813d5cbd851fbd944272669cfa4c66d4e39"
+      }
+    ]
+  },
+  {
+    "kind": "words",
+    "id": "sunday",
+    "text": "sunday",
+    "zh": "星期日",
+    "profile": {
+      "model": "hexgrad/Kokoro-82M",
+      "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "kokoro_version": "0.9.4",
+      "language": "a",
+      "voice": "af_heart",
+      "speed": 0.92,
+      "model_sample_rate": 24000,
+      "head_silence_seconds": 0.1,
+      "tail_silence_seconds": 0.18,
+      "output_sample_rate": 44100,
+      "output_bitrate": "128k",
+      "master_filter": "loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
+      "chinese_voice": "Tingting",
+      "chinese_rate": 210,
+      "end_chinese_language": "z",
+      "end_chinese_voice": "zf_xiaoxiao",
+      "end_chinese_speed": 0.95
+    },
+    "assets": [
+      {
+        "path": "public/audio/words/sunday.mp3",
+        "sha256": "288330578fd29d7d1fa6403e8e2017637725bb39b8d54858bdedcf2a1c49c112"
+      },
+      {
+        "path": "public/audio/words/review/sunday.mp3",
+        "sha256": "fb54361ff94da8ac193400ca97ae2707f4c06512fbe71807ab8759996e9ca136"
+      }
+    ]
   }
 ]
