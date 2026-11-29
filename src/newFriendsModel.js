@@ -210,9 +210,13 @@ export function createMcqueenModel(){
   ellipsoid(eye,'Iris',iris,[0,0,0],[.063,.09,.018]);ellipsoid(eye,'Pupil',dark,[0,0,.016],[.034,.06,.012]);ellipsoid(eye,'Catchlight',glass,[-.012,.025,.027],[.014,.018,.006]);
   pivot(head,side<0?'Ear_L':'Ear_R',[side*.3,.15,0]);
  }
- const mouth=pivot(head,'Car_Mouth',[0,-.235,.91]);curve(mouth,'Smile',[[-.19,0,0],[-.10,-.035,.005],[0,-.045,.008],[.10,-.035,.005],[.19,0,0]],.012,dark);
- const happy=ellipsoid(mouth,'Happy_Mouth',dark,[0,-.028,.01],[.17,.052,.01]);happy.visible=false;
- const tongue=ellipsoid(mouth,'Happy_Tongue',mat(0xf09a86,.7),[0,-.052,.022],[.07,.016,.006]);tongue.visible=false;
+ // Anchor the bumper mouth directly onto Torso flush with Front_Bumper, using pure lines instead of a humanoid cavity/tongue.
+ const mouth=pivot(body,'Car_Mouth',[0,-.055,.722]);
+ curve(mouth,'Smile',[[-.15,.016,-.002],[-.075,-.010,.002],[0,-.018,.003],[.075,-.010,.002],[.15,.016,-.002]],.0085,dark);
+ const happy=pivot(mouth,'Happy_Mouth',[0,0,0]);happy.visible=false;
+ curve(happy,'Happy_Mcqueen_Arc',[[-.18,.024,-.005],[-.09,-.018,.002],[0,-.030,.001],[.09,-.018,.002],[.18,.024,-.005]],.010,dark);
+ curve(happy,'Happy_Mcqueen_Corner_L',[[-.18,.024,-.005],[-.192,.034,-.010]],.008,dark);
+ curve(happy,'Happy_Mcqueen_Corner_R',[[.18,.024,-.005],[.192,.034,-.010]],.008,dark);
  const bolt=new THREE.Shape();bolt.moveTo(-.09,.06);bolt.lineTo(.01,.06);bolt.lineTo(-.025,-.015);bolt.lineTo(.10,-.015);bolt.lineTo(-.065,-.14);bolt.lineTo(-.03,-.05);bolt.lineTo(-.11,-.05);bolt.closePath();
  const mark=mesh(new THREE.ShapeGeometry(bolt),yellow,body,'Lightning_Bolt',[0,.221,.39]);mark.rotation.x=-Math.PI/2;
  const white=mat(0xfff3ca,.6);

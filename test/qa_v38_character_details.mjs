@@ -80,3 +80,51 @@ test('Frog mouth parts stay anchored flush to Frog_Wide_Head in both native and 
   }
  }
 });
+
+test('McQueen uses pure line mouths anchored flush to Front_Bumper in both native and GLB models',async()=>{
+ const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+ const bytes=fs.readFileSync('public/models/lightning-mcqueen.glb');
+ const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+ const raycaster=new THREE.Raycaster();
+ for(const model of [ANIMAL_MODELS.mcqueen(),gltf.scene.clone(true)]){
+  model.updateMatrixWorld(true);
+  const body=model.getObjectByName('Torso'),bumper=model.getObjectByName('Front_Bumper'),carMouth=model.getObjectByName('Car_Mouth');
+  assert.equal(carMouth.parent,body,'Car_Mouth must attach to Torso so Head gaze rotation does not detach it');
+  assert.equal(model.getObjectByName('Happy_Tongue'),undefined,'McQueen must not have an anthropomorphic tongue');
+  const invBody=body.matrixWorld.clone().invert();
+  const hitZ=(x,y)=>{
+   raycaster.set(new THREE.Vector3(x,y,2).applyMatrix4(body.matrixWorld),new THREE.Vector3(0,0,-1));
+   const hits=raycaster.intersectObject(bumper,false);
+   return hits.length?hits[0].point.clone().applyMatrix4(invBody).z:null;
+  };
+  for(const partName of ['Smile','Happy_Mcqueen_Arc','Happy_Mcqueen_Corner_L','Happy_Mcqueen_Corner_R']){
+   const part=model.getObjectByName(partName);
+   assert.ok(part?.isMesh,`${partName} must be a line mesh`);
+   const pos=part.geometry.attributes.position;
+   let minDz=Infinity,maxDz=-Infinity,hits=0;
+   for(let i=0;i<pos.count;i++){
+    const v=new THREE.Vector3().fromBufferAttribute(pos,i).applyMatrix4(part.matrixWorld).applyMatrix4(invBody);
+    const bz=hitZ(v.x,v.y);
+    if(bz===null)continue;
+    hits++;
+    minDz=Math.min(minDz,v.z-bz);maxDz=Math.max(maxDz,v.z-bz);
+   }
+   assert.ok(hits>0,`${partName} must project onto Front_Bumper`);
+   assert.ok(minDz<=0,`${partName} must anchor into Front_Bumper (minDz=${minDz})`);
+   assert.ok(maxDz>0&&maxDz<.025,`${partName} must sit flush on Front_Bumper (maxDz=${maxDz})`);
+  }
+ }
+ for(const reduced of [false,true])for(const model of [ANIMAL_MODELS.mcqueen(),gltf.scene.clone(true)]){
+  const a=new RescueAnimal(new THREE.Scene(),camera(),'mcqueen');a.installModel(model);a.reducedMotion=reduced;
+  const smile=a.model.getObjectByName('Smile');
+  const check=()=>assert.equal(Number(smile.visible)+Number(!!a.happyMouth.visible),1,'exactly one McQueen mouth outline');
+  check();
+  for(let score=1;score<=3;score++){a.setEnergy(score);for(let n=0;n<100;n++){a.update(1/60,n/60);check();}}
+  a.setEnergy(4);a.update(1/60,0);assert.equal(smile.visible,false);assert.ok(a.happyMouth.visible);
+  a.setPaused(true);a.update(2,0);check();assert.equal(smile.visible,false);
+  a.setPaused(false);a.reset();check();assert.equal(smile.visible,true);
+  a.startFriendPlay();a.startEscape();
+  for(let n=0;n<280;n++){a.update(1/60,n/60);check();}
+  assert.equal(a.state,'ESCAPED');a.reset();check();assert.equal(smile.visible,true);
+ }
+});
