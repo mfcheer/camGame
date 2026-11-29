@@ -40,7 +40,7 @@ export const GAME_CONFIG = {
       description: '慢漂追踪 · 跟着缓慢漂移的泡泡，靠近就会停住。'
     },
     frog: {
-      name: '小青蛙 呱呱', targetBubbles: 8, asset: 'pond-frog', escapeStyle: 'leap',
+      name: '小青蛙 呱呱', targetBubbles: 8, asset: 'pond-frog', assetVersion: '20261129-frog-mouth-anchor', escapeStyle: 'leap',
       description: '荷叶弹跳 · 等泡泡跳起落稳，再伸手碰一碰。',
       victoryText: '呱呱蹬开后腿，跳过荷叶回到池塘啦。'
     },

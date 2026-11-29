@@ -30,9 +30,12 @@ export function createFrogModel() {
     ellipsoid(eye,'Pupil',dark,[0,.004,.061],[.047,.069,.023]);
     ellipsoid(eye,'Catchlight',mat(0xffffff,.1),[-.014,.030,.082],[.017,.020,.006]);
   }
-  curve(head,'Smile',[[-.23,-.035,.217],[-.13,-.095,.26],[0,-.117,.272],[.13,-.095,.26],[.23,-.035,.217]],.007,shade);
-  const happy=ellipsoid(head,'Happy_Mouth',dark,[0,-.096,.275],[.105,.061,.014]);happy.visible=false;
-  const tongue=ellipsoid(head,'Happy_Tongue',pink,[0,-.127,.289],[.06,.021,.006]);tongue.visible=false;
+  // Anchor mouth parts flush along the lower face contour so they stay attached in side profile.
+  curve(head,'Smile',[[-.23,-.035,.241],[-.18,-.070,.231],[-.13,-.095,.216],[0,-.117,.207],[.13,-.095,.216],[.18,-.070,.231],[.23,-.035,.241]],.007,shade);
+  const happy=ellipsoid(head,'Happy_Mouth',dark,[0,-.095,.203],[.105,.058,.022]);
+  happy.rotation.x=.54;happy.visible=false;
+  const tongue=ellipsoid(head,'Happy_Tongue',pink,[0,-.121,.206],[.058,.021,.010]);
+  tongue.rotation.x=.54;tongue.visible=false;
   for(const [x,y,z,r]of[[-.17,.10,-.19,.030],[.11,.18,-.17,.025],[.26,.05,-.15,.025],[-.29,-.03,-.08,.021]])ellipsoid(body,'Skin_Spot',shade,[x,y,z],[r,r*.7,.012]);
   const bow=pivot(root,'Bow',[0,.435,.24]);
   for(let i=0;i<5;i++){const a=i*Math.PI*2/5;ellipsoid(bow,'Marigold_Petal',mat(0xf5cb71,.9),[Math.cos(a)*.038,Math.sin(a)*.038,0],[.027,.026,.012]);}

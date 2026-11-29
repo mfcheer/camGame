@@ -51,3 +51,32 @@ test('Thomas has one mouth outline through energy replies, pause, reset and fare
   assert.equal(a.state,'ESCAPED');a.reset();check();assert.equal(smile.visible,true);
  }
 });
+
+test('Frog mouth parts stay anchored flush to Frog_Wide_Head in both native and GLB models',async()=>{
+ const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+ const bytes=fs.readFileSync('public/models/pond-frog.glb');
+ const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+ const raycaster=new THREE.Raycaster();
+ for(const model of [ANIMAL_MODELS.frog(),gltf.scene.clone(true)]){
+  model.updateMatrixWorld(true);
+  const head=model.getObjectByName('Head'),headMesh=model.getObjectByName('Frog_Wide_Head');
+  const invHead=head.matrixWorld.clone().invert();
+  const hitZ=(x,y)=>{
+   raycaster.set(new THREE.Vector3(x,y,1).applyMatrix4(head.matrixWorld),new THREE.Vector3(0,0,-1));
+   const hits=raycaster.intersectObject(headMesh,false);
+   return hits.length?hits[0].point.clone().applyMatrix4(invHead).z:null;
+  };
+  for(const partName of ['Smile','Happy_Mouth','Happy_Tongue']){
+   const part=model.getObjectByName(partName),pos=part.geometry.attributes.position;
+   let minDz=Infinity,maxDz=-Infinity;
+   for(let i=0;i<pos.count;i++){
+    const v=new THREE.Vector3().fromBufferAttribute(pos,i).applyMatrix4(part.matrixWorld).applyMatrix4(invHead);
+    const hz=hitZ(v.x,v.y);
+    if(hz===null)continue;
+    minDz=Math.min(minDz,v.z-hz);maxDz=Math.max(maxDz,v.z-hz);
+   }
+   assert.ok(minDz<=0,`${partName} must anchor into Frog_Wide_Head (minDz=${minDz})`);
+   assert.ok(maxDz>0&&maxDz<.025,`${partName} must sit flush on Frog_Wide_Head (maxDz=${maxDz})`);
+  }
+ }
+});
