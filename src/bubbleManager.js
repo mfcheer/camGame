@@ -11,6 +11,19 @@ import { WORDS_LIST, WORDS_MAP, getWordById } from './wordsConfig.js';
 
 export const BUBBLE_SPAWN_PROTECTION_SECONDS = 0.1;
 
+function closestPointOnSegment(px, py, ax, ay, bx, by) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const lenSq = dx * dx + dy * dy;
+  if (lenSq <= 1e-6) {
+    return { dist: Math.hypot(px - ax, py - ay), x: ax, y: ay };
+  }
+  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / lenSq));
+  const cx = ax + t * dx;
+  const cy = ay + t * dy;
+  return { dist: Math.hypot(px - cx, py - cy), x: cx, y: cy };
+}
+
 // Use the same CSS-pixel size for geometry and spawn clearance in either orientation.
 export function getBaseBubbleDiameter(width, height) {
   const short = Math.min(width, height), long = Math.max(width, height);
@@ -69,6 +82,7 @@ export class BubbleManager {
     this.popRings = [];
     this.handLossSeconds = 0;
     this.handsAgeSeconds = Infinity;
+    this.prevTips = new Map();
 
     // 手部彩色光晕系统 (玩家 1 暖金 #FFE394，玩家 2 浅蓝 #8DDAFF)
     this.handIndicators = [];
@@ -717,6 +731,7 @@ export class BubbleManager {
   }
 
   createBubble(index, forceType = null, forceWord = null) {
+    this.prevTips?.clear();
     this.bubbleIndex = index;
     const bubbleType = this.determineBubbleType(index, forceType);
     this.bubbleType = bubbleType;
@@ -1171,7 +1186,7 @@ export class BubbleManager {
     this.handFlashTimer = .16;
   }
 
-  // 碰撞检测与接近吸附加亮检测（以食指尖为单一交互锚点，含 100ms 出场保护期与防秒爆）
+  // 碰撞检测与接近吸附加亮检测（含高速划过轨迹线段扫掠检测、100ms 出场保护期与防秒爆）
   checkHandCollisions(trackedPlayers) {
     if (!this.activeBubble || this.activeBubble.isPopping || !trackedPlayers || trackedPlayers.length === 0) {
       this.isNearHand = false;
@@ -1184,8 +1199,31 @@ export class BubbleManager {
 
     if (this.layoutGraceSeconds > 0 || b.relocating) return false;
     const tips = this.getInteractionTips(trackedPlayers, w, h);
+    this.prevTips ||= new Map();
+    const nowWall = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    const nowClock = this.interactionClock || 0;
+    const maxSweepPx = Math.max(w, h) * 0.75;
+    for (const [key, prev] of this.prevTips.entries()) {
+      if ((nowClock - prev.clock > 0.22) || (nowWall - prev.wall > 250)) {
+        this.prevTips.delete(key);
+      }
+    }
+
     const isProtected = b.updateCount > 0 && b.spawnElapsed < BUBBLE_SPAWN_PROTECTION_SECONDS;
     b.suppressedHands ||= new Set();
+
+    const savePrevTip = (tip) => {
+      this.prevTips.set(tip.key, {
+        px: tip.px,
+        py: tip.py,
+        x: tip.x,
+        y: tip.y,
+        extraPoints: tip.extraPoints ? tip.extraPoints.map(ep => ({ px: ep.px, py: ep.py, x: ep.x, y: ep.y })) : null,
+        clock: nowClock,
+        wall: nowWall
+      });
+    };
+
     // Either player can pop a decorative heart with one touch. The picture in
     // the middle is also a target; there is no readiness, timing or second-hit gate.
     if (b.type === 'coop_heart' && b.leftHeartGroup && b.rightHeartGroup) {
@@ -1198,18 +1236,48 @@ export class BubbleManager {
       this.isNearHand=false;
       for(const tip of tips){
         if(tip.playerId!==1&&tip.playerId!==2)continue;
-        let dist=Math.min(...targets.map(p=>Math.hypot(tip.px-p.x,tip.py-p.y)));
-        if(tip.extraPoints && tip.extraPoints.length > 0){
-          for(const ep of tip.extraPoints){
-            const d=Math.min(...targets.map(p=>Math.hypot(ep.px-p.x,ep.py-p.y)));
-            if(d<dist)dist=d;
+        const prev = this.prevTips.get(tip.key);
+        const canSweep = Boolean(prev && Math.hypot(tip.px - prev.px, tip.py - prev.py) <= maxSweepPx);
+        let currDist=Math.min(...targets.map(p=>Math.hypot(tip.px-p.x,tip.py-p.y)));
+        let sweepDist = currDist;
+        let hitX = tip.x, hitY = tip.y;
+        if (canSweep) {
+          for (const target of targets) {
+            const seg = closestPointOnSegment(target.x, target.y, prev.px, prev.py, tip.px, tip.py);
+            if (seg.dist < sweepDist) {
+              sweepDist = seg.dist;
+              hitX = seg.x / w;
+              hitY = seg.y / h;
+            }
           }
         }
-        if(dist<threshold*1.65)this.isNearHand=true;
-        if(dist>threshold*1.12)b.suppressedHands.delete(tip.key);
-        if(isProtected){if(dist<=threshold)b.suppressedHands.add(tip.key);continue;}
-        if(dist<=threshold&&!b.suppressedHands.has(tip.key)){
-          this.showContact(tip.x,tip.y,b);this.popBubble(tip.x,tip.y);return true;
+        if(tip.extraPoints && tip.extraPoints.length > 0){
+          for(let idx = 0; idx < tip.extraPoints.length; idx++){
+            const ep = tip.extraPoints[idx];
+            const d=Math.min(...targets.map(p=>Math.hypot(ep.px-p.x,ep.py-p.y)));
+            if(d<currDist)currDist=d;
+            if(d<sweepDist){sweepDist=d; hitX=ep.x; hitY=ep.y;}
+            const prevEp = canSweep && prev.extraPoints && prev.extraPoints[idx];
+            if (prevEp && Math.hypot(ep.px - prevEp.px, ep.py - prevEp.py) <= maxSweepPx) {
+              for (const target of targets) {
+                const seg = closestPointOnSegment(target.x, target.y, prevEp.px, prevEp.py, ep.px, ep.py);
+                if (seg.dist < sweepDist) {
+                  sweepDist = seg.dist;
+                  hitX = seg.x / w;
+                  hitY = seg.y / h;
+                }
+              }
+            }
+          }
+        }
+        const wasSuppressed = b.suppressedHands.has(tip.key);
+        const effectiveDist = wasSuppressed ? currDist : sweepDist;
+        if(effectiveDist<threshold*1.65)this.isNearHand=true;
+        if(currDist>threshold*1.12)b.suppressedHands.delete(tip.key);
+        savePrevTip(tip);
+        if(isProtected){if(sweepDist<=threshold)b.suppressedHands.add(tip.key);continue;}
+        if(effectiveDist<=threshold&&!b.suppressedHands.has(tip.key)&&!wasSuppressed){
+          this.showContact(hitX,hitY,b);this.popBubble(hitX,hitY);return true;
         }
       }
       return false;
@@ -1233,9 +1301,6 @@ export class BubbleManager {
     const edgePxX = ((edgeScreenCoord.x + 1) / 2) * w;
     const radiusPx = Math.abs(edgePxX - bubblePxX) * GAME_CONFIG.gameplay.touchDistanceMultiplier;
 
-    // 出场 100ms 保护期检测（仅在游戏运行帧更新状态下生效；单元测试单帧模式下不阻塞）
-
-
     let hit = false;
     let hitHandX = bubbleScreenX;
     let hitHandY = bubbleScreenY;
@@ -1247,28 +1312,52 @@ export class BubbleManager {
     }
 
     for (const tip of tips) {
-      let dist = Math.hypot(tip.px - bubblePxX, tip.py - bubblePxY);
-      let hitPt = tip;
+      const prev = this.prevTips.get(tip.key);
+      const canSweep = Boolean(prev && Math.hypot(tip.px - prev.px, tip.py - prev.py) <= maxSweepPx);
+      let currDist = Math.hypot(tip.px - bubblePxX, tip.py - bubblePxY);
+      let sweepDist = currDist;
+      let hitPt = { x: tip.x, y: tip.y };
+      if (canSweep) {
+        const seg = closestPointOnSegment(bubblePxX, bubblePxY, prev.px, prev.py, tip.px, tip.py);
+        if (seg.dist < sweepDist) {
+          sweepDist = seg.dist;
+          hitPt = { x: seg.x / w, y: seg.y / h };
+        }
+      }
       if (tip.extraPoints && tip.extraPoints.length > 0) {
-        for (const ep of tip.extraPoints) {
+        for (let idx = 0; idx < tip.extraPoints.length; idx++) {
+          const ep = tip.extraPoints[idx];
           const d = Math.hypot(ep.px - bubblePxX, ep.py - bubblePxY);
-          if (d < dist) {
-            dist = d;
+          if (d < currDist) {
+            currDist = d;
+          }
+          if (d < sweepDist) {
+            sweepDist = d;
             hitPt = ep;
+          }
+          const prevEp = canSweep && prev.extraPoints && prev.extraPoints[idx];
+          if (prevEp && Math.hypot(ep.px - prevEp.px, ep.py - prevEp.py) <= maxSweepPx) {
+            const seg = closestPointOnSegment(bubblePxX, bubblePxY, prevEp.px, prevEp.py, ep.px, ep.py);
+            if (seg.dist < sweepDist) {
+              sweepDist = seg.dist;
+              hitPt = { x: seg.x / w, y: seg.y / h };
+            }
           }
         }
       }
+      savePrevTip(tip);
       if (this.playerMode === 'coop' && b.ownerId && tip.playerId !== b.ownerId) {
         // The demo has one physical pointer that changes player at the midline.
         // Moving it outside a jelly must release that pointer's previous role.
-        if (tip.source === 'demo' && dist > radiusPx * 1.12) b.suppressedHands.delete(b.ownerId + '_demo_pointer');
+        if (tip.source === 'demo' && currDist > radiusPx * 1.12) b.suppressedHands.delete(b.ownerId + '_demo_pointer');
         continue;
       }
-      if (dist < closestDist) { closestDist = dist; closestHand = tip; }
-      const inside = dist <= radiusPx;
-      if (isProtected) { if (inside) b.suppressedHands.add(tip.key); continue; }
-      if (dist > radiusPx * 1.12) b.suppressedHands.delete(tip.key);
-      if (inside && !b.suppressedHands.has(tip.key)) {
+      const wasSuppressed = b.suppressedHands.has(tip.key);
+      const effectiveDist = wasSuppressed ? currDist : sweepDist;
+      if (effectiveDist < closestDist) { closestDist = effectiveDist; closestHand = tip; }
+      if (isProtected) { if (sweepDist <= radiusPx) b.suppressedHands.add(tip.key); continue; }
+      if (currDist > radiusPx * 1.12) b.suppressedHands.delete(tip.key);
+      if (!wasSuppressed && effectiveDist <= radiusPx && !b.suppressedHands.has(tip.key)) {
         hit = true; hitHandX = hitPt.x; hitHandY = hitPt.y;
         b.suppressedHands.add(tip.key);
         break;
@@ -1303,7 +1392,6 @@ export class BubbleManager {
     }
     return false;
   }
-
   // 碰破泡泡逻辑
   popBubble(hitX, hitY) {
     if (!this.activeBubble || this.activeBubble.isPopping) return;
@@ -1687,6 +1775,7 @@ export class BubbleManager {
 
   // 隐藏所有手部光芒环 (暂停或结算时调用)
   hideHandIndicators() {
+    this.prevTips?.clear();
     this.visualDemo.hide();
     this.pointerSimulation=false;
     this.handsAgeSeconds=Infinity;
@@ -1701,6 +1790,7 @@ export class BubbleManager {
 
   // 仅清理当前泡泡球体，保留粒子与飞行动画 (用于第5分起飞时序完整过渡)
   clearActiveBubble() {
+    this.prevTips?.clear();
     this.visualDemo.hide();
     if (this.activeBubble) {
       this.disposeBubble(this.activeBubble.group);
@@ -2005,6 +2095,7 @@ export class BubbleManager {
 
   // 重置与清理所有泡泡及粒子
   clear() {
+    this.prevTips?.clear();
     this.visualDemo.hide();
     this.roundSeenWords.clear();
     this.wordPool = [];

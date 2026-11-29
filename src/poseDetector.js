@@ -327,7 +327,7 @@ export class PoseDetector {
     const {HandLandmarker}=this.visionTasks||await getVisionTasks();
     this.handLandmarker = await HandLandmarker.createFromOptions(vision, {
       baseOptions:{modelAssetPath:assetUrl('models/hand_landmarker.task'),delegate},runningMode:'VIDEO',
-      numHands:this.playerMode==='coop'?4:2,minHandDetectionConfidence:.4,minHandPresenceConfidence:.4,minTrackingConfidence:.4
+      numHands:this.playerMode==='coop'?4:2,minHandDetectionConfidence:.38,minHandPresenceConfidence:.32,minTrackingConfidence:.28
     });
     this.useDedicatedHands = true;
   }
@@ -492,7 +492,7 @@ export class PoseDetector {
   detectLoop() {
     if(!this.isRunning||this.isDemoMode)return;
     const now=performance.now();
-    const interval=this.metrics.inferenceMs>45?50:33;
+    const interval=this.metrics.inferenceMs>60?40:16;
     if(this.video?.readyState>=2 && this.video.currentTime!==this.lastVideoTime && now-this.lastInferenceAt>=interval) {
       if(this.worker&&!this.workerBusy) {
         this.workerBusy=true;this.lastVideoTime=this.video.currentTime;this.lastInferenceAt=now;
@@ -782,7 +782,7 @@ export class PoseDetector {
         currentHandKeys.add(filterKey);
         let filter = this.handFilters.get(filterKey);
         if (!filter) {
-          filter = new HandPositionFilter(1.6, 0.045, 1.0, Math.max(winW,winH)*.35);
+          filter = new HandPositionFilter(1.8, 0.06, 1.0, Math.max(winW,winH)*.35);
           this.handFilters.set(filterKey, filter);
         }
         if(filter.missing && Math.hypot(hand.x*winW-(filter.lastInputX??0),hand.y*winH-(filter.lastInputY??0))>Math.max(winW,winH)*.06)filter.reset();

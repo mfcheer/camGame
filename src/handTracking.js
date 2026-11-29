@@ -38,8 +38,8 @@ export class HandAssociator {
     for(const c of candidates)for(const s of slots) {
       const current=s.wrist?Math.hypot(c.wrist.x-s.wrist.x,c.wrist.y-s.wrist.y):Infinity;
       const temporal=s.old?Math.hypot(c.wrist.x-s.old.x,c.wrist.y-s.old.y):Infinity;
-      const maxCurrent = players.length === 1 ? 0.48 : 0.28;
-      const maxTemporal = players.length === 1 ? 0.35 : 0.16;
+      const maxCurrent = players.length === 1 ? 0.48 : 0.34;
+      const maxTemporal = players.length === 1 ? 0.35 : 0.26;
       if(current > maxCurrent && temporal > maxTemporal)continue;
       pairs.push({c,s,cost:Math.min(current,temporal+.025)});
     }
