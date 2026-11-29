@@ -46,9 +46,9 @@ export function createGoldenDragonModel() {
   curve(leg,'Slender_Hindleg',[[0,0,0],[s*.065,-.06,.035],[s*.05,-.10,.10]],.041,gold);ellipsoid(leg,'Hind_Paw',sun,[s*.05,-.105,.13],[.065,.035,.09]);
   for(let i=0;i<3;i++)ellipsoid(leg,'Small_Claw',ivory,[s*.05+(i-1)*.03,-.102,.208],[.010,.013,.024]);
  }
- curve(head,'Smile',[[-.10,-.095,.337],[0,-.12,.38],[.10,-.095,.337]],.004,amber);
- const happy=ellipsoid(head,'Happy_Mouth',ink,[0,-.112,.379],[.053,.030,.010]);happy.visible=false;
- const tongue=ellipsoid(head,'Happy_Tongue',pink,[0,-.123,.389],[.029,.009,.004]);tongue.visible=false;
+ curve(head,'Smile',[[-.10,-.095,.332],[0,-.12,.369],[.10,-.095,.332]],.004,amber);
+ const happy=ellipsoid(head,'Happy_Mouth',ink,[0,-.112,.371],[.053,.030,.010]);happy.rotation.x=.32;happy.visible=false;
+ const tongue=ellipsoid(head,'Happy_Tongue',pink,[0,-.123,.368],[.029,.009,.004]);tongue.rotation.x=.32;tongue.visible=false;
  const beard=pivot(head,'Chin_Beard',[0,-.14,.21]);
  for(const s of [-1,0,1])tapered(beard,'Silken_Beard',[[s*.025,0,0],[s*.035,-.09,.015],[s*.018,-.16,0]],.012,.001,ivory);
  const tail=pivot(root,'Tail',[0,.16,-.075]);

@@ -30,6 +30,10 @@ export function applyEnergyReaction(a) {
  const nod=x=>{a.headGroup.rotation.x=x*s;};
  const arms=(l,r)=>{a.leftArm.rotation.x=l*s;a.rightArm.rotation.x=r*s;};
  const ears=(l,r)=>{a.leftEarGroup.rotation.z=l*s;a.rightEarGroup.rotation.z=r*s;};
+ const wings=(l,r)=>{
+  const wl=a.model.getObjectByName('Wing_L'),wr=a.model.getObjectByName('Wing_R');
+  if(wl)wl.rotation.y=-l*s;if(wr)wr.rotation.y=r*s;
+ };
  switch(a.animalId){
  case 'snowking':
   if(v===0){
@@ -44,7 +48,7 @@ export function applyEnergyReaction(a) {
     nod(.10);
   }break;
  case 'bicycle':
-  if(v===0){a.leftArm.rotation.x=-p*Math.PI*s;a.headGroup.rotation.x=-.06*s;setBicycleBell(a,.15*s);}
+  if(v===0){a.leftArm.rotation.x=p*Math.PI*1.1*s;a.rightArm.rotation.x=p*Math.PI*1.1*s;a.headGroup.rotation.x=-.06*s;setBicycleBell(a,.15*s);}
   else if(v===1)tilt(.055);
   else{setBicycleBell(a,Math.sin(p*Math.PI*4)*.22*s);setBicycleFork(a,.14*s);}break;
  case 'modelx':
@@ -58,27 +62,46 @@ export function applyEnergyReaction(a) {
   if(v===0){ears(.05,-.05);a.model.position.y=.08*s;}
   else if(v===1){ears(.65,.18);tilt(.12);}
   else{ears(-.35,.35);nod(.23);arms(-.55,-.55);}break;
- case 'cat':case 'dog':case 'chase':case 'wolf':
+ case 'wolf':
+  if(v===0){ears(.25,-.25);a.model.position.y=.05*s;}
+  else if(v===1){tilt(.10);a.headGroup.rotation.z=.24*s;a.tailGroup.rotation.y=.55*s;}
+  else{a.rightArm.rotation.x=-.65*s;a.rightArm.rotation.z=.42*s;nod(-.10);a.tailGroup.rotation.y=-.45*s;}break;
+ case 'chase':
+  if(v===0){a.rightArm.rotation.z=1.65*s;a.rightArm.rotation.x=-.25*s;a.headGroup.rotation.z=-.08*s;}
+  else if(v===1){tilt(.08);a.headGroup.rotation.z=.26*s;a.tailGroup.rotation.y=.6*s;}
+  else{const st=Math.sin(p*Math.PI*5);arms(st*.45,-st*.45);a.model.position.y=Math.abs(st)*.03*s;}break;
+ case 'cat':case 'dog':
   if(v===0){arms(0,0);tilt(.10);a.headGroup.rotation.z=.28*s;a.tailGroup.rotation.y=.6*s;}
-  else if(v===1){arms(a.animalId==='cat'?-.65:0,-1.15);a.headGroup.rotation.z=-.15*s;}
+  else if(v===1){arms(a.animalId==='cat'?-.65:0,a.animalId==='cat'?-.65:-1.15);a.headGroup.rotation.z=-.15*s;}
   else{nod(.28);arms(-.45,-.45);a.tailGroup.rotation.y=-.6*s;}break;
  case 'frog':
   if(v===0)a.model.position.y=.10*s;
-  else if(v===1){a.model.scale.y=1-.18*s;a.leftLeg.rotation.x=.35*s;a.rightLeg.rotation.x=.35*s;}
+  else if(v===1){a.model.scale.set(1+.12*s,1-.16*s,1+.12*s);a.leftLeg.rotation.y=.26*s;a.rightLeg.rotation.y=-.26*s;a.leftArm.rotation.z=-.25*s;a.rightArm.rotation.z=.25*s;}
   else{arms(-.8,-.8);nod(-.18);}break;
- case 'dragon':case 'jett':case 'maiqi':
-  if(v===0){arms(-.45,-.45);a.model.position.y=.06*s;}
-  else if(v===1){arms(-.85,.45);tilt(.14);}
-  else{nod(-.12);arms(-.35,-.35);}
-  break;
+ case 'dragon':
+  if(v===0){wings(.65,.65);arms(-.45,-.45);a.model.position.y=.06*s;}
+  else if(v===1){const fl=Math.sin(p*Math.PI*5)*.28;wings(.38+fl,.38-fl);tilt(.14);arms(-.85,.45);}
+  else{nod(.24);a.tailGroup.rotation.y=.48*s;wings(.20,.20);}break;
+ case 'jett':
+  if(v===0){wings(.55,.55);a.leftArm.rotation.z=-.55*s;a.rightArm.rotation.z=.55*s;a.model.position.y=.06*s;}
+  else if(v===1){wings(.25,.25);tilt(.16);a.leftArm.rotation.z=-.35*s;a.rightArm.rotation.z=.35*s;}
+  else{nod(.18);arms(-.35,-.35);}break;
+ case 'maiqi':
+  if(v===0){const fl=Math.sin(p*Math.PI*5)*.28*s;a.leftArm.rotation.z=-.35-.45*s-fl;a.rightArm.rotation.z=.35+.45*s+fl;a.model.position.y=.05*s;}
+  else if(v===1){nod(.28);a.leftArm.rotation.z=-.22*s;a.rightArm.rotation.z=.22*s;}
+  else{a.rightArm.rotation.z=.85*s;a.headGroup.rotation.z=-.12*s;}break;
  case 'goldenDragon':
   if(v===0){nod(-.18);a.tailGroup.rotation.y=.42*s;}
   else if(v===1){tilt(.12);a.headGroup.rotation.z=-.18*s;}
   else{nod(.20);a.tailGroup.rotation.y=-.42*s;}break;
- case 'teddy':case 'peppa':
-  if(v===0){arms(-.6,-.6);a.model.position.y=.06*s;}
-  else if(v===1){arms(-.95,.3);tilt(.10);}
-  else{nod(.22);arms(-.4,-.4);}break;
+ case 'teddy':
+  if(v===0){a.leftArm.rotation.z=-.75*s;a.rightArm.rotation.z=.75*s;a.model.position.y=.06*s;}
+  else if(v===1){arms(-.75,-.75);a.leftArm.rotation.z=.32*s;a.rightArm.rotation.z=-.32*s;tilt(.08);}
+  else{a.headGroup.rotation.z=.18*s;a.rightArm.rotation.z=.85*s+Math.sin(p*Math.PI*5)*.22*s;}break;
+ case 'peppa':
+  if(v===0){a.model.position.y=.08*s;a.leftArm.rotation.z=-.35*s;a.rightArm.rotation.z=.35*s;}
+  else if(v===1){a.leftArm.rotation.z=-.55*s;a.rightArm.rotation.z=.55*s;tilt(Math.sin(p*Math.PI*3)*.10);}
+  else{nod(.22);a.rightArm.rotation.z=.75*s;}break;
  case 'mcqueen':case 'tayo':
   if(v===0)tilt(.07);
   else if(v===1){a.model.position.y=.035*s;tilt(-.06);}

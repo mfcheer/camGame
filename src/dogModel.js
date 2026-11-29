@@ -32,7 +32,7 @@ export function createDogModel() {
   const eye=pivot(eyes,s<0?'Eye_L':'Eye_R',[s*.128,.055,.244]);eye.rotation.y=s*.15;
   ellipsoid(eye,'Warm_Brown_Eye',dark,[0,0,0],[.048,.058,.027]);
   ellipsoid(eye,'Catchlight',mat(0xffffff,.1),[-.013,.021,.024],[.014,.016,.005]);
-  ellipsoid(head,'Brow',cream,[s*.135,.145,.20],[.061,.024,.018]);
+  ellipsoid(head,'Brow',cream,[s*.135,.145,s<0?.224:.202],[.061,.024,.018]);
  }
  const mouthDark=mat(0x381520,.95),tonguePink=mat(0xf36e84,.88),teethWhite=mat(0xfbfbf8,.8);
  // 汪汪自然卡通下颌（平滑内敛，彻底移除突兀的人类下唇线）

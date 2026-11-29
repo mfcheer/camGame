@@ -34,9 +34,9 @@ export function createDragonModel() {
   const eye=pivot(eyes,s<0?'Eye_L':'Eye_R',[s*.135,.06,.218]);eye.rotation.y=s*.18;
   ellipsoid(eye,'Golden_Eye',cream,[0,0,0],[.062,.079,.032]);ellipsoid(eye,'Pupil',ink,[0,0,.027],[.031,.051,.015]);ellipsoid(eye,'Catchlight',mat(0xffffff,.1),[-.01,.022,.041],[.012,.015,.004]);
  }
- curve(head,'Smile',[[-.13,-.12,.34],[-.07,-.153,.376],[0,-.161,.386],[.07,-.153,.376],[.13,-.12,.34]],.005,deep);
- const happy=ellipsoid(head,'Happy_Mouth',ink,[0,-.151,.379],[.073,.045,.014]);happy.visible=false;
- const tongue=ellipsoid(head,'Happy_Tongue',rose,[0,-.17,.393],[.039,.015,.005]);tongue.visible=false;
+ curve(head,'Smile',[[-.13,-.12,.332],[-.07,-.153,.365],[0,-.161,.372],[.07,-.153,.365],[.13,-.12,.332]],.005,deep);
+ const happy=ellipsoid(head,'Happy_Mouth',ink,[0,-.151,.367],[.073,.045,.014]);happy.rotation.x=.42;happy.visible=false;
+ const tongue=ellipsoid(head,'Happy_Tongue',rose,[0,-.168,.364],[.039,.015,.005]);tongue.rotation.x=.42;tongue.visible=false;
  const tail=pivot(root,'Tail',[0,.24,-.19]);
  curve(tail,'Curled_Tail',[[0,0,0],[.23,-.06,-.18],[.40,-.05,-.27],[.48,.07,-.29],[.43,.19,-.26]],.065,jade);
  for(let i=0;i<4;i++){const spike=mesh(new THREE.ConeGeometry(.039,.095,5),horn,tail,'Tail_Spine');spike.position.set(.13+i*.085,.025+i*.012,-.1-i*.045);spike.rotation.z=-.25;}

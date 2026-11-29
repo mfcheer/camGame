@@ -126,7 +126,7 @@ export class RescueAnimal {
     while(this.ropesGroup.children.length){const c=this.ropesGroup.children[0];this.ropesGroup.remove(c);c.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
     this.ropeCoils=[];
     for(let i=0;i<4;i++) {
-      const g=new THREE.Group(),pts=[];const isBicycle=this.animalId==="bicycle",isSnowking=this.animalId==="snowking";const baseY=isBicycle?(.16+i*.052):(isSnowking?(.18+i*.042):(.30+i*.078));const rx=isBicycle?.28:(isSnowking?.34:.35),rz=isBicycle?.24:(isSnowking?.34:.40),cz=isBicycle?-.08:(isSnowking?0:-.025);
+      const g=new THREE.Group(),pts=[];const isBicycle=this.animalId==="bicycle",isSnowking=this.animalId==="snowking",isKrashy=this.animalId==="krashy";const baseY=isBicycle?(.16+i*.052):(isSnowking?(.18+i*.042):(isKrashy?(.18+i*.052):(.30+i*.078)));const rx=isBicycle?.28:(isSnowking?.34:.35),rz=isBicycle?.24:((isSnowking||isKrashy)?.34:.40),cz=isBicycle?-.08:((isSnowking||isKrashy)?0:-.025);
       for(let j=0;j<40;j++) {
         const a=j/40*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*rx,baseY+Math.sin(a)*.018,Math.sin(a)*rz+cz));
       }
@@ -210,25 +210,28 @@ export class RescueAnimal {
     this.model.scale.set(1,1+Math.sin(t*2)*.008,1);this.model.rotation.x=0;this.model.position.y=0;
     this.headGroup.rotation.x=0;this.headGroup.rotation.z=Math.sin(t)*.025;
     if(this.animalId==='thomas')this.headGroup.position.copy(this.headRestPosition);
-    this.leftArm.rotation.set(-.1,0,.1);this.rightArm.rotation.set(-.1,0,-.1);
-    this.leftLeg.rotation.x=this.rightLeg.rotation.x=0;
+    if(['mcqueen','thomas','tayo','excavator','bicycle','modelx','airplane','triceratops'].includes(this.animalId)){this.leftArm.rotation.set(0,0,0);this.rightArm.rotation.set(0,0,0);}else{this.leftArm.rotation.set(-.1,0,.1);this.rightArm.rotation.set(-.1,0,-.1);}
+    this.leftArm.rotation.z=this.rightArm.rotation.z=0;this.leftLeg.rotation.x=this.rightLeg.rotation.x=0;this.tailGroup.rotation.set(0,0,0);
     this.leftEarGroup.rotation.set(0,0,.1);this.rightEarGroup.rotation.set(0,0,-.1);
     this.tailGroup.rotation.set(0,0,0);
     if(this.animalId==='cat'){
+      this.leftArm.rotation.set(0,0,0);this.rightArm.rotation.set(0,0,0);
       this.headGroup.rotation.z-=pulse*.18*motion;this.headGroup.rotation.x=-pulse*.08;
       this.leftEarGroup.rotation.z=.08-pulse*.10;this.rightEarGroup.rotation.z=-.08+pulse*.10;
       this.tailGroup.rotation.z=Math.sin(t*(r>0?4:1.5))*(r>0?.25:.08)*motion;
     }else if(['dog','bunny','wolf','chase'].includes(this.animalId)){
-      this.rightArm.rotation.set(-.2,0,2.25-pulse*.35*motion);
       if(['dog','wolf','chase'].includes(this.animalId)){
         this.tailGroup.rotation.y=Math.sin(t*(r>0?11:5))*(r>0?.65:.3)*motion;
         this.headGroup.rotation.z-=pulse*.12*motion;
         if(this.animalId==='wolf'){
-          this.rightArm.rotation.z=.65+pulse*.35*motion;
+          this.rightArm.rotation.set(-.2,0,.65+pulse*.35*motion);
           this.leftArm.rotation.z=-.42;
           this.headGroup.rotation.z+=Math.sin(t*1.3)*.05*motion;
+        }else{
+          this.leftArm.rotation.set(0,0,0);this.rightArm.rotation.set(-pulse*.75*motion,0,0);
         }
       }else{
+        this.rightArm.rotation.set(-.2,0,.55+pulse*.35*motion);
         this.leftEarGroup.rotation.z=.1+pulse*.16*motion;this.rightEarGroup.rotation.z=-.1-pulse*.11*motion;
         this.model.position.y=pulse*.055*motion;
       }
@@ -342,7 +345,7 @@ export class RescueAnimal {
     this.receiveTimer=0;this.receivePower=1;this.comboMoveTimer=0;this.recoilTimer=0;this.moodWorried=0;this.moodExcited=0;
     this.actionPoseFn=null;this.actionPoseT=0;this.performanceGlow=null;
     if(this.happyMouth)this.happyMouth.visible=false;if(this.happyTongue){this.happyTongue.visible=false;this.happyTongue.rotation.z=0;if(this.animalId==='dog')this.happyTongue.scale.set(.034,.048,.012);if(this.animalId==='chase')this.happyTongue.scale.set(.034,.022,.012);}
-    for(const name of ['Mouth','Smile','Mouth_Stem','Smile_L','Smile_R','Pig_Smile','Train_Smile','Wolf_Mouth','Wolf_Smile','Wolf_Grin_Teeth']){const m=this.model.getObjectByName(name);if(m)m.visible=true;}
+    for(const name of ['Mouth','Smile','Mouth_Stem','Smile_L','Smile_R','Pig_Smile','Train_Smile','Wolf_Mouth','Wolf_Smile','Wolf_Grin_Teeth','Fang_L','Fang_R']){const m=this.model.getObjectByName(name);if(m)m.visible=true;}
     if(this.animalId==='peppa'){const frown=this.model.getObjectByName('Pig_Frown');if(frown)frown.visible=true;const smile=this.model.getObjectByName('Pig_Smile');if(smile)smile.visible=false;}
     this.currentX=this.startX;this.currentY=this.groundY;
     this.group.visible=true;this.animalGroup.visible=true;this.postGroup.visible=true;this.ropesGroup.visible=true;this.setOpacity(1);
@@ -392,21 +395,27 @@ export class RescueAnimal {
   }
   updateExpression(dt) {
     const reaction=this.reactionTimer||0;this.reactionTimer=Math.max(0,reaction-dt);
+    const rigidHead=['tayo','mcqueen','airplane','thomas','excavator','modelx','bicycle'].includes(this.animalId);
     if(this.state==='TRAPPED'||this.state==='FRIEND') {
       const eyeContact=this.speaking||this.speechListening||this.attentionPhase==='thanks';
       const focus=this.attentionFocus||this.playerFocus||{x:.5,y:.32};
-      const yaw=eyeContact?0:THREE.MathUtils.clamp((focus.x-.5)*.7,-.28,.28);
-      this.headGroup.rotation.y=THREE.MathUtils.lerp(this.headGroup.rotation.y,yaw,1-Math.exp(-dt*8));
-      this.headGroup.rotation.x+=eyeContact?-.035:THREE.MathUtils.clamp((focus.y-.55)*.35,-.18,.10);
-      if(eyeContact)this.headGroup.rotation.z+=Math.sin((1.15-reaction)*5)*.055;
+      if(rigidHead){
+        if(this.animalId!=='bicycle')this.headGroup.rotation.y=0;
+      }else{
+        const maxYaw=this.animalId==='krashy'?.12:.28;
+        const yaw=eyeContact?0:THREE.MathUtils.clamp((focus.x-.5)*.7,-maxYaw,maxYaw);
+        this.headGroup.rotation.y=THREE.MathUtils.lerp(this.headGroup.rotation.y,yaw,1-Math.exp(-dt*8));
+        this.headGroup.rotation.x+=eyeContact?-.035:THREE.MathUtils.clamp((focus.y-.55)*.35,this.animalId==='krashy'?-.08:-.18,this.animalId==='krashy'?.06:.10);
+      }
+      if(eyeContact&&!rigidHead)this.headGroup.rotation.z+=Math.sin((1.15-reaction)*5)*.055;
     }
     if(!['TRAPPED','FRIEND'].includes(this.state))this.headGroup.rotation.y=THREE.MathUtils.lerp(this.headGroup.rotation.y,0,Math.min(1,dt*8));
-    if(this.speaking){this.speakingTime+=dt;this.headGroup.rotation.x+=Math.sin(this.speakingTime*5)*.035;}
+    if(this.speaking){this.speakingTime+=dt;if(!rigidHead)this.headGroup.rotation.x+=Math.sin(this.speakingTime*5)*.035;}
     const happy=this.speaking||this.speechListening||this.performanceGlow||reaction>.1||this.state==='WAVING'||this.state==='CHEERING'
       ||(this.state==='TRAPPED'&&this.moodExcited>.5);
     if(this.happyMouth)this.happyMouth.visible=happy;
     if(this.happyTongue)this.happyTongue.visible=happy;
-    if(this.happyMouth)for(const name of ['Mouth','Smile','Mouth_Stem','Smile_L','Smile_R','Pig_Smile','Train_Smile','Wolf_Mouth','Wolf_Smile','Wolf_Grin_Teeth']){const m=this.model.getObjectByName(name);if(m)m.visible=!happy;}
+    if(this.happyMouth)for(const name of ['Mouth','Smile','Mouth_Stem','Smile_L','Smile_R','Pig_Smile','Train_Smile','Wolf_Mouth','Wolf_Smile','Wolf_Grin_Teeth','Fang_L','Fang_R']){const m=this.model.getObjectByName(name);if(m)m.visible=!happy;}
     if(this.animalId==='peppa'){const frown=this.model.getObjectByName('Pig_Frown'),smile=this.model.getObjectByName('Pig_Smile');if(happy){if(frown)frown.visible=false;if(smile)smile.visible=false;}else if(this.state==='TRAPPED'){if(frown)frown.visible=true;if(smile)smile.visible=false;}else{if(frown)frown.visible=false;if(smile)smile.visible=true;}}
     if(!this.isBlinking && this.blinkTimer<3.1)this.eyesGroup.scale.y=happy?.75:(this.state==='TRAPPED'?1+.06*this.moodWorried:1);
     if(this.eyeBases)for(const [i,eye] of [this.leftEye,this.rightEye].entries()) {
@@ -442,7 +451,7 @@ export class RescueAnimal {
     this.model.scale.set(1+squash*.65,1-squash,1+squash*.4);
     this.headGroup.rotation.x=-Math.sin(phase*Math.PI*2)*.08;
     this.leftEarGroup.rotation.x=this.rightEarGroup.rotation.x=-Math.sin((phase-.12)*Math.PI*2)*.19;
-    this.leftLeg.rotation.x=this.rightLeg.rotation.x=Math.sin(phase*Math.PI*2)*.62;
+    this.leftLeg.rotation.x=this.rightLeg.rotation.x=this.animalId==='frog'?-clamp(y/Math.max(height,.01),0,1)*.45:Math.sin(phase*Math.PI*2)*.62;
     this.leftArm.rotation.x=this.rightArm.rotation.x=-Math.sin((phase+.12)*Math.PI*2)*.44;
     return y;
   }
@@ -466,17 +475,19 @@ export class RescueAnimal {
         this.animalGroup.position.y+=bounce*.12;
         this.leftEarGroup.rotation.z=.15+gesture*.30;
         this.rightEarGroup.rotation.z=-.15-gesture*.30;
-        this.rightArm.rotation.z=-.55-beat*.25;
+        this.rightArm.rotation.z=.55+beat*.25;
         break;
       case 'cat': // Curious head tilt and a curling tail.
         this.headGroup.rotation.z=-.08-gesture*.22;
         this.tailGroup.rotation.z=.35+Math.sin(p*Math.PI*4)*gesture*.35;
         this.leftEarGroup.rotation.z=.08-gesture*.12;
         break;
-      case 'frog': // One unmistakable spring upward.
-        this.animalGroup.position.y+=Math.sin(p*Math.PI)*.24*motion;
-        this.leftLeg.rotation.x=-gesture*.50;this.rightLeg.rotation.x=gesture*.50;
+      case 'frog': { // One unmistakable spring upward.
+        const air=Math.sin(p*Math.PI)*motion;
+        this.animalGroup.position.y+=air*.24;
+        this.leftLeg.rotation.x=this.rightLeg.rotation.x=-air*.35;
         this.leftArm.rotation.z=-gesture*.55;this.rightArm.rotation.z=gesture*.55;
+      }
         break;
       case 'dog': // Play bow and eager tail wag.
         this.headGroup.rotation.x=gesture*.20;
@@ -522,7 +533,7 @@ export class RescueAnimal {
         this.model.scale.x=1+gesture*.07;
         break;
       case 'chase': // Police pup salute, then a tail wag.
-        this.rightArm.rotation.z=-.45-gesture*.55;
+        this.rightArm.rotation.z=gesture*1.85;
         this.headGroup.rotation.z=-gesture*.12;
         this.tailGroup.rotation.z=Math.sin(p*Math.PI*7)*gesture*.22;
         break;
@@ -624,8 +635,8 @@ export class RescueAnimal {
       this.comboMoveTimer=Math.max(0,this.comboMoveTimer-dt);
       this.model.rotation.x=0;this.model.rotation.z=0;
       this.bodyMesh.rotation.z=0;
-      this.leftArm.rotation.x=this.rightArm.rotation.x=0;
-      this.leftLeg.rotation.x=this.rightLeg.rotation.x=0;
+      this.leftArm.rotation.x=this.rightArm.rotation.x=0;this.leftArm.rotation.z=this.rightArm.rotation.z=0;
+      this.leftLeg.rotation.x=this.rightLeg.rotation.x=0;this.tailGroup.rotation.set(0,0,0);
       if(this.hopTimer>0) {
         this.hopTimer=Math.max(0,this.hopTimer-dt);const p=1-this.hopTimer/.7;const boost=this.reducedMotion?1:1+.5*progress;
         if(this.animalId==='goldenDragon'){
@@ -641,13 +652,7 @@ export class RescueAnimal {
           this.tailGroup.rotation.y=Math.sin(p*Math.PI*2)*.22;
           this.leftArm.rotation.set(0,0,0);this.rightArm.rotation.set(0,0,0);
           this.leftLeg.rotation.set(0,0,0);this.rightLeg.rotation.set(0,0,0);
-        }else if(this.animalId==='triceratops'){
-          const stride=Math.sin(p*Math.PI*20);
-          this.model.scale.set(1,1,1);jump=this.reducedMotion?0:Math.abs(stride)*.035;
-          this.currentY=this.groundY+jump;this.animalGroup.position.y=this.currentY;
-          this.leftArm.rotation.x=stride*.36;this.rightArm.rotation.x=-stride*.36;
-          this.leftLeg.rotation.x=-stride*.32;this.rightLeg.rotation.x=stride*.32;
-          this.tailGroup.rotation.y=Math.sin(p*Math.PI*16)*.22;this.headGroup.rotation.x=-.04+Math.sin(p*Math.PI*20)*.05;
+
         }else if(['cat','dog','chase'].includes(this.animalId)) {
           this.currentY=this.groundY;this.animalGroup.position.y=this.groundY;
           this.headGroup.rotation.z=Math.sin(p*Math.PI)*.12;
@@ -667,6 +672,9 @@ export class RescueAnimal {
         }else if(this.animalId==='snowking'){
           this.leftArm.rotation.set(0.05,0,0.22);this.rightArm.rotation.set(0,-0.10,-0.38);
           this.leftLeg.rotation.x=this.rightLeg.rotation.x=0;
+        }else if(['cat','dog','chase','mcqueen','tayo','thomas','excavator','bicycle','modelx','airplane'].includes(this.animalId)){
+          this.leftArm.rotation.set(0,0,0);this.rightArm.rotation.set(0,0,0);
+          this.leftLeg.rotation.x=this.rightLeg.rotation.x=0;
         }else{
           this.leftArm.rotation.set(-.12,0,.17);this.rightArm.rotation.set(-.12,0,-.17);
           this.leftLeg.rotation.x=this.rightLeg.rotation.x=0;
@@ -681,7 +689,7 @@ export class RescueAnimal {
         if(this.animalId==='goldenDragon'){
           jump=this.reducedMotion?0:Math.sin(t/.65*Math.PI)*.10;this.animalGroup.position.y=this.groundY+jump;
           this.model.scale.set(1,1,1);
-        }else if(['excavator','thomas','tayo','triceratops','airplane'].includes(this.animalId)){
+        }else if(['excavator','thomas','tayo','triceratops','airplane','mcqueen','modelx','bicycle'].includes(this.animalId)){
           if(this.animalId==='triceratops'){
             this.currentY=this.groundY;this.animalGroup.position.y=this.groundY;
             this.headGroup.rotation.x=-Math.sin(t/.65*Math.PI)*.16;
@@ -710,7 +718,7 @@ export class RescueAnimal {
         this.animalGroup.position.x=this.currentX;this.animalGroup.rotation.y=Math.PI/2;this.animalGroup.rotation.z=-.035;
         if(['bicycle','modelx','mcqueen','thomas','excavator','tayo'].includes(this.animalId)){
           this.currentY=this.groundY;this.animalGroup.position.y=this.groundY;
-          if(this.animalId!=='excavator')for(const wheel of [this.leftArm,this.rightArm,this.leftLeg,this.rightLeg])wheel.rotation.x=-p*Math.PI*14;
+          if(this.animalId!=='excavator')for(const wheel of [this.leftArm,this.rightArm,this.leftLeg,this.rightLeg])wheel.rotation.x=p*Math.PI*14;
           this.model.rotation.z=this.reducedMotion?0:Math.sin(p*25)*.018;
           if(this.animalId==='thomas'&&!this.reducedMotion){
             this.steamClock=(this.steamClock||0)+dt;
@@ -745,6 +753,15 @@ export class RescueAnimal {
           this.leftArm.rotation.x=stride*.42;this.rightArm.rotation.x=-stride*.42;
           this.leftLeg.rotation.x=-stride*.38;this.rightLeg.rotation.x=stride*.38;
           this.tailGroup.rotation.z=.3+Math.sin(p*(this.animalId==='dog'?32:20))*(this.animalId==='dog'?.30:.1);this.headGroup.rotation.x=-.04;
+        }else if(this.animalId==='triceratops'){
+          const stride=Math.sin(p*Math.PI*16);
+          this.model.scale.set(1,1,1);jump=this.reducedMotion?0:Math.abs(stride)*.03;
+          this.currentY=this.groundY+jump;this.animalGroup.position.y=this.currentY;
+          this.leftArm.rotation.x=stride*.34;this.rightArm.rotation.x=-stride*.34;
+          this.leftLeg.rotation.x=-stride*.30;this.rightLeg.rotation.x=stride*.30;
+          this.tailGroup.rotation.y=Math.sin(p*Math.PI*12)*.24;this.headGroup.rotation.x=-.04+Math.sin(p*Math.PI*16)*.04;
+        }else if(this.animalId==='airplane'){
+          this.model.scale.set(1,1,1);
         }else if(['dragon','goldenDragon','jett'].includes(this.animalId)){
           this.model.scale.set(1,1,1);jump=this.reducedMotion?.05:.18+Math.sin(p*Math.PI)*.10+Math.sin(p*24)*.025;
           this.animalGroup.position.y=this.groundY+jump;this.leftLeg.rotation.x=this.rightLeg.rotation.x=.35;
@@ -812,7 +829,7 @@ export class RescueAnimal {
     // 能量光团飞抵：张臂+吸气式squash+蝴蝶结强闪（叠加在基础/庆祝姿态之上）
     if(this.state==='TRAPPED'&&this.receiveTimer>0){
       const t=1-this.receiveTimer/.5,open=Math.sin(Math.min(1,t*2)*Math.PI),sq=Math.sin(t*Math.PI)*(this.receivePower||1),mo=this.reducedMotion?.25:1;
-      this.leftArm.rotation.z+=-open*.36*mo;this.rightArm.rotation.z+=open*.36*mo;
+      if(this.animalId==='snowking'){this.leftArm.rotation.z+=-open*.28*mo;this.rightArm.rotation.z+=-open*.28*mo;}else if(!['mcqueen','thomas','tayo','excavator','bicycle','modelx','airplane','triceratops'].includes(this.animalId)){this.leftArm.rotation.z+=-open*.36*mo;this.rightArm.rotation.z+=open*.36*mo;}
       this.model.scale.y*=1-sq*.05*mo;this.model.scale.x*=1+sq*.028*mo;this.model.scale.z*=1+sq*.028*mo;
       const glow=Math.sin(t*Math.PI)*1.1*(this.receivePower||1);
       for(const m of this.bowMaterials){m.emissive=new THREE.Color(0xe6a94e);m.emissiveIntensity=Math.max(m.emissiveIntensity,glow);}
@@ -825,9 +842,12 @@ export class RescueAnimal {
     this.updateAttention(dt);
     this.updateExpression(dt);updateExpressionRig(this,dt);
     if(this.animalId==='bicycle'){
+      const pCalm=smooth(clamp(this.escapeElapsed/.65,0,1));
       resetBicycle(this);this.animalGroup.position.y=this.groundY;this.model.scale.set(1,1,1);
-      if(this.state==='TRAPPED'||this.state==='CHEERING')this.model.rotation.y=BICYCLE_BASE_ROT_Y;
-      if(this.state==='ESCAPING'||this.state==='CHEERING')for(const w of [this.leftArm,this.rightArm,this.leftLeg,this.rightLeg])w.rotation.x=-this.escapeElapsed*7*(this.reducedMotion?.25:1);
+      if(this.state==='TRAPPED')this.model.rotation.y=BICYCLE_BASE_ROT_Y;
+      else if(this.state==='CHEERING')this.model.rotation.y=THREE.MathUtils.lerp(BICYCLE_BASE_ROT_Y,0,pCalm);
+      else if(this.state==='ESCAPING'){this.model.rotation.y=0;this.headGroup.rotation.y=-0.20;}
+      if(this.state==='ESCAPING'||this.state==='CHEERING')for(const w of [this.leftArm,this.rightArm,this.leftLeg,this.rightLeg])w.rotation.x=this.escapeElapsed*7*(this.reducedMotion?.25:1);
       if(this.state==='WAVING')this.applyFarewellPose();
     }
     if(this.animalId==='modelx'){

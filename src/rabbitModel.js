@@ -105,13 +105,13 @@ export function createRabbitModel() {
   ellipsoid(muzzle, 'Muzzle_R', cream, [0.062, 0, 0], [0.086, 0.065, 0.038]);
 
   // Sweet pink heart nose
-  const nose = ellipsoid(head, 'Nose', pink, [0, -0.075, 0.319], [0.034, 0.024, 0.022]);
+  const nose = ellipsoid(head, 'Nose', pink, [0, -0.075, 0.345], [0.034, 0.024, 0.022]);
   nose.rotation.z = Math.PI;
 
-  // Cute Y-smile
-  curve(head, 'Mouth_Stem', [[0, -0.09, 0.32], [0, -0.13, 0.32]], 0.005, mouthMat);
-  curve(head, 'Smile_L', [[0, -0.13, 0.32], [-0.024, -0.153, 0.312], [-0.047, -0.14, 0.30]], 0.0045, mouthMat);
-  curve(head, 'Smile_R', [[0, -0.13, 0.32], [0.024, -0.153, 0.312], [0.047, -0.14, 0.30]], 0.0045, mouthMat);
+  // Cute Y-smile anchored flush onto Sculpted_Head_Cheeks
+  curve(head, 'Mouth_Stem', [[0, -0.09, 0.348], [0, -0.13, 0.349]], 0.005, mouthMat);
+  curve(head, 'Smile_L', [[0, -0.13, 0.349], [-0.024, -0.153, 0.346], [-0.047, -0.14, 0.342]], 0.0045, mouthMat);
+  curve(head, 'Smile_R', [[0, -0.13, 0.349], [0.024, -0.153, 0.346], [0.047, -0.14, 0.342]], 0.0045, mouthMat);
 
   // Soft glowing rosy blush cheeks
   ellipsoid(head, 'Cheek_L', blushMat, [-0.245, -0.085, 0.207], [0.060, 0.036, 0.015]);
@@ -143,10 +143,10 @@ export function createRabbitModel() {
     for (let k = 0; k < 2; k++) curve(leg, 'Toe_Seam', [[(k - 0.5) * 0.075, -0.015, 0.29], [(k - 0.5) * 0.075, 0.005, 0.25]], 0.003, mouthMat);
   }
 
-  // Expression mouth & tongue
-  const happy = ellipsoid(head, 'Happy_Mouth', mat(0x82574c, 1), [0, -0.15, 0.326], [0.043, 0.032, 0.013]);
+  // Expression mouth & tongue anchored flush on Sculpted_Head_Cheeks
+  const happy = ellipsoid(head, 'Happy_Mouth', mat(0x82574c, 1), [0, -0.146, 0.345], [0.043, 0.032, 0.013]);
   happy.visible = false;
-  const tongue = ellipsoid(head, 'Happy_Tongue', pink, [0, -0.165, 0.338], [0.025, 0.011, 0.005]);
+  const tongue = ellipsoid(head, 'Happy_Tongue', pink, [0, -0.160, 0.351], [0.025, 0.011, 0.006]);
   tongue.visible = false;
 
   // Round fluffy cotton ball tail

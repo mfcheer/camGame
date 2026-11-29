@@ -87,10 +87,11 @@ export function createMaiqiModel() {
     ellipsoid(eye, 'Catchlight', white, [s * -.025, .035, .060], [.030, .036, .010]);
     ellipsoid(eye, 'Catchlight_Small', white, [s * .024, -.032, .060], [.014, .016, .008]);
 
-    // 细巧柔和的八字微扬幼鸟小眉毛（外低内微高，充满对世界的好奇与探求神态）
-    const brow = ellipsoid(head, s < 0 ? 'Brow_L' : 'Brow_R', crestBrown, [s * .158, .170, .275], [.052, .014, .016]);
+    // 细巧柔和的八字微扬幼鸟小眉毛（紧贴 Round_Yellow_Head 表面）
+    const brow = ellipsoid(head, s < 0 ? 'Brow_L' : 'Brow_R', crestBrown, [s * .158, .170, .299], [.052, .014, .016]);
     brow.rotation.z = s * .18;
-    brow.rotation.x = -.10;
+    brow.rotation.y = s * .34;
+    brow.rotation.x = -.14;
 
     // 大面积水蜜桃粉嫩圆腮红（幼崽软萌可爱灵魂所在）
     ellipsoid(head, s < 0 ? 'Blush_L' : 'Blush_R', blush, [s * .265, -.110, .255], [.078, .052, .020]);
@@ -102,10 +103,11 @@ export function createMaiqiModel() {
   // 纯真紧凑的明橙色雏鸡小短喙（鸟类一体圆钝小喙，绝无人类上下肉唇感）
   const upperBeak = ellipsoid(head, 'Orange_Beak', orangeBeak, [0, -.124, .375], [.066, .040, .054]);
   upperBeak.rotation.x = .14;
-  // 雏鸡日常微翘软萌嘴角笑线
-  curve(head, 'Smile', [[-.055, -.142, .346], [0, -.150, .356], [.055, -.142, .346]], .0042, mouthDark);
+  // 雏鸡日常微翘软萌嘴角笑线（沿着圆短喙下沿贴合，不被喙体遮挡）
+  curve(head, 'Smile', [[-.054, -.132, .401], [0, -.144, .423], [.054, -.132, .401]], .0042, mouthDark);
   // 欢庆时开朗雏鸡小啾鸣卡通笑口（小巧内敛月牙形，无肉唇厚舌）
-  const happy = ellipsoid(head, 'Happy_Mouth', mouthDark, [0, -.148, .352], [.048, .024, .010]);
+  const happy = ellipsoid(head, 'Happy_Mouth', mouthDark, [0, -.140, .416], [.042, .021, .012]);
+  happy.rotation.x = .18;
   happy.visible = false;
 
   // ==========================================

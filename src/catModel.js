@@ -188,10 +188,12 @@ export function createCatModel() {
   curve(head, 'Smile_L', [[0, -0.116, 0.268], [-0.028, -0.134, 0.261], [-0.050, -0.120, 0.248]], 0.0035, ink);
   curve(head, 'Smile_R', [[0, -0.116, 0.268], [0.028, -0.134, 0.261], [0.050, -0.120, 0.248]], 0.0035, ink);
 
-  // Expression mouth & tongue
-  const happy = ellipsoid(head, 'Happy_Mouth', mat(0x82534a, 0.95), [0, -0.134, 0.266], [0.038, 0.028, 0.011]);
+  // Expression mouth & tongue anchored flush along Feline_Head chin contour
+  const happy = ellipsoid(head, 'Happy_Mouth', mat(0x82534a, 0.95), [0, -0.134, 0.241], [0.038, 0.028, 0.011]);
+  happy.rotation.x = 0.25;
   happy.visible = false;
-  const tongue = ellipsoid(head, 'Happy_Tongue', pink, [0, -0.144, 0.276], [0.022, 0.010, 0.005]);
+  const tongue = ellipsoid(head, 'Happy_Tongue', pink, [0, -0.144, 0.244], [0.022, 0.010, 0.005]);
+  tongue.rotation.x = 0.25;
   tongue.visible = false;
 
   // Upright ringed tabby tail

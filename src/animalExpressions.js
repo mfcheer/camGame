@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 const FACE={
- snowking:{width:.052,depth:.028,top:1.15,colour:0xff4a58},
+ snowking:{width:.052,depth:.014,top:1.15,colour:0xff4a58},
  bicycle:{width:.055,depth:.030,top:1.05,colour:0x90e8cb},
  modelx:{width:.08,depth:.026,top:1.05,colour:0xa8d5ec},
  airplane:{width:.065,depth:.030,top:.98,colour:0x50a8dc},
@@ -10,7 +10,7 @@ const FACE={
  dog:{width:.044,depth:.032,top:1.30,colour:0xe3ac7d},
  dragon:{width:.052,depth:.044,top:1.50,colour:0x97cbbb},
  goldenDragon:{width:.048,depth:.046,top:1.63,colour:0xeac166},
- teddy:{width:.043,depth:.028,top:1.34,colour:0xe69891},wolf:{width:.044,depth:.032,top:1.30,colour:0xe3ac7d},mcqueen:{width:.05,depth:.028,top:1.10,colour:0xffca48},chase:{width:.044,depth:.032,top:1.4,colour:0xffd075},jett:{width:.044,depth:.028,top:1.35,colour:0x97c8eb},peppa:{width:.043,depth:.028,top:1.4,colour:0xf2a1b3},thomas:{width:.048,depth:.028,top:1.32,colour:0x8cc5df},excavator:{width:.07,depth:.035,top:1.48,colour:0xffd66b},tayo:{width:.048,depth:.028,top:1.32,colour:0x74b9ff},triceratops:{width:.054,depth:.030,top:1.32,colour:0xf97316},krashy:{width:.046,depth:.028,top:1.30,colour:0x38bdf8},maiqi:{width:.068,depth:.042,top:1.44,colour:0xf8d53d}
+ teddy:{width:.043,depth:.028,top:1.34,colour:0xe69891},wolf:{width:.044,depth:.032,top:1.30,colour:0xe3ac7d},mcqueen:{width:.05,depth:.028,top:1.10,colour:0xffca48},chase:{width:.044,depth:.032,top:1.4,colour:0xffd075},jett:{width:.044,depth:.022,top:1.35,colour:0x97c8eb},peppa:{width:.043,depth:.028,top:1.4,colour:0xf2a1b3},thomas:{width:.048,depth:.028,top:1.32,colour:0x8cc5df},excavator:{width:.07,depth:.035,top:1.48,colour:0xffd66b},tayo:{width:.048,depth:.028,top:1.32,colour:0x74b9ff},triceratops:{width:.054,depth:.030,top:1.32,colour:0xf97316},krashy:{width:.046,depth:.028,top:1.30,colour:0x38bdf8},maiqi:{width:.068,depth:.042,top:1.44,colour:0xf8d53d}
 };
 const STAGE_EYES={snowking:'smile',bicycle:'bright',modelx:'bright',airplane:'bright',bunny:'smile',cat:'slowBlink',frog:'bright',dog:'wink',dragon:'bright',goldenDragon:'bright',
  mcqueen:'bright',wolf:'wink',teddy:'smile',chase:'wink',jett:'bright',peppa:'smile',thomas:'bright',
@@ -25,8 +25,13 @@ export function createExpressionRig(model,id){
  const root=new THREE.Group();root.name='Expression_Rig';head.add(root);
  const eyelid=new THREE.MeshStandardMaterial({color:0x4a3c32,roughness:.9});
  const smileEyes=[];const pupils=[];
+ head.updateMatrixWorld(true);
+ const invHead=head.matrixWorld.clone().invert();
+ const eyeMatrix=new THREE.Matrix4(),pos=new THREE.Vector3(),quat=new THREE.Quaternion(),scl=new THREE.Vector3();
  for(const side of ['L','R']){
-  const eye=model.getObjectByName('Eye_'+side),smile=new THREE.Group();smile.name='Smile_Eye_'+side;smile.position.copy(eye.position);smile.rotation.copy(eye.rotation);root.add(smile);smile.visible=false;
+  const eye=model.getObjectByName('Eye_'+side),smile=new THREE.Group();smile.name='Smile_Eye_'+side;
+  eyeMatrix.multiplyMatrices(invHead,eye.matrixWorld).decompose(pos,quat,scl);
+  smile.position.copy(pos);smile.quaternion.copy(quat);root.add(smile);smile.visible=false;
   const w=profile.width,z=profile.depth;
   stroke(smile,[[-w,-.004,z],[-w*.5,.017,z+.002],[0,.024,z+.003],[w*.5,.017,z+.002],[w,-.004,z]],.0045,eyelid);
   smileEyes.push({eye,smile});
@@ -84,16 +89,21 @@ export function updateExpressionRig(animal,dt){
  const stageMode=STAGE_EYES[animal.animalId]||'bright';
  // Slow blink for cats; puppy wink; other friends use upturned smiling eyelids.
  const smileWindow=greeting||(reaction<1.02&&reaction>.42);
- const closeBoth=happy&&(animal.animalId!=='cat'||reaction<1.05)&&!(animal.animalId==='dog'&&variant===1);
+ const isWinkMode=stageMode==='wink';
+ const closeBoth=happy&&(animal.animalId!=='cat'||reaction<1.05)&&!(isWinkMode&&variant===1);
  for(let i=0;i<rig.smileEyes.length;i++){
   const {eye,smile}=rig.smileEyes[i];
   if(glow){
    const catBlink=stageMode==='slowBlink'&&Math.sin(t*2.7)>.65;
    const close=stageMode==='smile'||(stageMode==='wink'&&i===1)||catBlink||(glow==='finale'&&stageMode==='slowBlink');
    eye.visible=!close;smile.visible=close;eye.scale.y=stageMode==='slowBlink'&&!close?.72:1;
-  }else{
-   const close=!['airplane','modelx','bicycle'].includes(animal.animalId)&&happy&&smileWindow&&(closeBoth||(animal.animalId==='dog'&&variant===1&&i===1));
+  }else if(reaction>.10){
+   const close=!['airplane','modelx','bicycle'].includes(animal.animalId)&&happy&&smileWindow&&(closeBoth||(isWinkMode&&variant===1&&i===1));
    eye.visible=!close;smile.visible=close;eye.scale.y=curious?1.12:happy&&!close?.90:1;
+  }else{
+   const catBlink=stageMode==='slowBlink'&&Math.sin(t*2.7)>.65;
+   const close=!['airplane','modelx','bicycle'].includes(animal.animalId)&&happy&&(stageMode==='smile'||(stageMode==='wink'&&i===1)||catBlink);
+   eye.visible=!close;smile.visible=close;eye.scale.y=curious?1.12:stageMode==='slowBlink'&&!close?.72:(happy&&!close?.92:1);
   }
  }
  // Blush fades in only for the bunny.

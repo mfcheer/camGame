@@ -25,15 +25,17 @@ const ACTIONS=[
     a.headGroup.rotation.z=Math.sin(t*Math.PI*5)*.10*m;
     a.bodyMesh.rotation.x=.06*m;
   }},
-  {id:'croak',dur:1.7,animals:['frog'],reset:a=>{a.bodyMesh.scale.set(1,1,1);},fn:(a,t,m)=>{
+  {id:'croak',dur:1.7,animals:['frog'],reset:a=>{a.bodyMesh.scale.set(1,1,1);a.leftLeg.rotation.set(0,0,0);a.rightLeg.rotation.set(0,0,0);},fn:(a,t,m)=>{
     const crouch=Math.max(0,Math.sin(t*Math.PI*2));
     a.bodyMesh.scale.set(1+crouch*.08*m,1-crouch*.12*m,1+crouch*.08*m);
-    a.leftLeg.rotation.x=a.rightLeg.rotation.x=-crouch*.5*m;
+    a.leftLeg.rotation.y=crouch*.24*m;a.rightLeg.rotation.y=-crouch*.24*m;
     a.animalGroup.position.y+=Math.abs(Math.sin(t*Math.PI*2))*.06*m;
   }},
-  {id:'barrelRoll',dur:1.8,animals:['dragon'],reset:a=>{a.model.rotation.z=0;},fn:(a,t,m)=>{
-    a.animalGroup.position.y+=Math.sin(t*Math.PI)*.22*m;
-    a.model.rotation.z=t*Math.PI*2;
+  {id:'barrelRoll',dur:1.8,animals:['dragon'],reset:a=>{a.model.rotation.z=0;a.model.position.set(0,0,0);},fn:(a,t,m)=>{
+    const cy=.65,rot=a.reducedMotion?Math.sin(t*Math.PI)*.32:t*Math.PI*2;
+    a.model.rotation.z=rot;
+    a.model.position.x=cy*Math.sin(rot);
+    a.model.position.y=cy*(1-Math.cos(rot))+Math.sin(t*Math.PI)*.44*m;
     a.tailGroup.rotation.y=Math.sin(t*Math.PI*8)*.3*m;
   }},
   {id:'swimS',dur:1.8,animals:['goldenDragon'],reset:a=>{a.bodyMesh.rotation.z=0;},fn:(a,t,m)=>{
@@ -76,11 +78,13 @@ const ACTIONS=[
     a.tailGroup.rotation.y=Math.sin(t*Math.PI*8)*.5*m;
     a.animalGroup.position.y+=Math.abs(Math.sin(t*Math.PI*4))*.02*m;
   }},
-  {id:'leapFrog',dur:1.7,animals:['frog'],reset:a=>{a.bodyMesh.scale.set(1,1,1);},fn:(a,t,m)=>{
+  {id:'leapFrog',dur:1.7,animals:['frog'],reset:a=>{a.bodyMesh.scale.set(1,1,1);a.leftLeg.rotation.set(0,0,0);a.rightLeg.rotation.set(0,0,0);},fn:(a,t,m)=>{
     const crouch=t<.3?Math.sin(t/.3*Math.PI)*m:0;
-    const jump=t>=.3?Math.sin((t-.3)/.7*Math.PI)*.28*m:0;
+    const jumpNorm=t>=.3?Math.sin((t-.3)/.7*Math.PI):0;
+    const jump=jumpNorm*.28*m;
     a.bodyMesh.scale.set(1+crouch*.15,1-crouch*.2,1+crouch*.15);
-    a.leftLeg.rotation.x=a.rightLeg.rotation.x=-crouch*.9;
+    a.leftLeg.rotation.y=crouch*.28;a.rightLeg.rotation.y=-crouch*.28;
+    a.leftLeg.rotation.x=a.rightLeg.rotation.x=-jumpNorm*.38*m;
     a.animalGroup.position.y+=jump;
     a.leftArm.rotation.z=-jump*1.2;a.rightArm.rotation.z=jump*1.2;
     a.headGroup.rotation.x=-jump*.5;
@@ -91,7 +95,7 @@ const ACTIONS=[
     a.animalGroup.position.y+=env*.16;
   }},
   {id:'cloudHover',dur:1.6,animals:['goldenDragon'],fn:(a,t,m)=>{
-    a.animalGroup.position.y+=Math.sin(t*Math.PI*2)*.1*m;
+    a.animalGroup.position.y+=(1-Math.cos(t*Math.PI*2))*.07*m;
     a.model.rotation.y=Math.sin(t*Math.PI*2)*.25*m;
     for(const [name,sign] of [['Whisker_L',-1],['Whisker_R',1]]){const w=a.model.getObjectByName(name);if(w)w.rotation.x=sign*Math.sin(t*Math.PI*4)*.12*m;}
   }},
@@ -145,9 +149,11 @@ const ACTIONS=[
     const s=Math.sin(t*Math.PI*6)*m;
     a.rightArm.rotation.z=.7+s*.3;a.headGroup.rotation.z=-s*.08;
   }},
-  {id:'jettLoop',dur:1.8,reset:a=>{a.model.rotation.x=0;a.model.position.y=0;},animals:['jett'],fn:(a,t,m)=>{
-    a.model.rotation.x=-t*Math.PI*2*m;
-    a.model.position.y=Math.sin(t*Math.PI)*.10*m;
+  {id:'jettLoop',dur:1.8,reset:a=>{a.model.rotation.x=0;a.model.position.set(0,0,0);},animals:['jett'],fn:(a,t,m)=>{
+    const cy=.72,rx=a.reducedMotion?-Math.sin(t*Math.PI)*.28:-t*Math.PI*2;
+    a.model.rotation.x=rx;
+    a.model.position.y=cy*(1-Math.cos(rx))+Math.sin(t*Math.PI)*.38*m;
+    a.model.position.z=-cy*Math.sin(rx);
     for(const [n,d] of [['Wing_L',-1],['Wing_R',1]]){const w=a.model.getObjectByName(n);if(w)w.rotation.y=d*Math.sin(t*Math.PI)*.5*m;}
   }},
   {id:'pigGiggle',dur:1.5,animals:['peppa'],fn:(a,t,m)=>{
@@ -160,8 +166,8 @@ const ACTIONS=[
   // 灰太狼招牌动作：一手托腮思考坏点子、单手叉腰、狡黠摇晃脑袋、脚尖踩拍
   {id:'wolfChinScheming',dur:1.6,animals:['wolf'],fn:(a,t,m)=>{
     const s=Math.sin(t*Math.PI*4);
-    a.rightArm.rotation.z=(1.40+s*.08)*m;
-    a.rightArm.rotation.x=(-0.40+s*.05)*m;
+    a.rightArm.rotation.x=(-2.25+s*.06)*m;
+    a.rightArm.rotation.z=(-0.45-s*.05)*m;
     a.leftArm.rotation.z=(-0.75-s*.06)*m;
     a.headGroup.rotation.z=(-0.15+Math.sin(t*Math.PI*2)*.10)*m;
     a.headGroup.rotation.y=(0.12+s*.06)*m;
@@ -235,7 +241,7 @@ const ACTIONS=[
     a.headGroup.rotation.z=-s*.03;
     const honk=Math.abs(Math.sin(t*Math.PI*4))*m;
     a.animalGroup.position.y+=honk*.06;
-    for(const p of [a.leftEarGroup,a.rightEarGroup])if(p)p.rotation.z=s*.15;
+    if(a.leftEarGroup)a.leftEarGroup.rotation.z=-s*.15;if(a.rightEarGroup)a.rightEarGroup.rotation.z=s*.15;
   }},
   {id:'busHop',dur:1.6,animals:['tayo'],fn:(a,t,m)=>{
     const s=Math.sin(t*Math.PI*4)*m;
@@ -300,7 +306,7 @@ const FINALES={
  airplane:{id:'airplaneTakeoff',fn:airplaneTakeoff,reset:resetAirplaneMotion},
   bunny:{id:'bunnyEarLeap',fn:(a,t,m)=>{const j=Math.sin(t*Math.PI)*m;a.animalGroup.position.y+=j*.33;a.leftEarGroup.rotation.z=.13+j*.48;a.rightEarGroup.rotation.z=-.13-j*.48;a.leftArm.rotation.z=-j*.65;a.rightArm.rotation.z=j*.65;}},
   cat:{id:'catCurlPurr',fn:(a,t,m)=>{const s=Math.sin(t*Math.PI)*m;a.headGroup.rotation.z=-s*.22;a.tailGroup.rotation.z=s*(.48+Math.sin(t*Math.PI*4)*.14);a.leftArm.rotation.x=-s*.36;a.rightArm.rotation.x=-s*.36;a.bodyMesh.rotation.y=s*.08;}},
-  frog:{id:'frogBigCroak',reset:a=>{a.bodyMesh.scale.set(1,1,1);},fn:(a,t,m)=>{const s=Math.sin(t*Math.PI)*m;a.bodyMesh.scale.set(1+s*.13,1-s*.17,1+s*.13);a.animalGroup.position.y+=Math.max(0,Math.sin((t-.38)/.62*Math.PI))*.23*m;a.leftLeg.rotation.x=a.rightLeg.rotation.x=-s*.55;a.leftArm.rotation.z=-s*.45;a.rightArm.rotation.z=s*.45;}},
+  frog:{id:'frogBigCroak',reset:a=>{a.bodyMesh.scale.set(1,1,1);a.leftLeg.rotation.set(0,0,0);a.rightLeg.rotation.set(0,0,0);},fn:(a,t,m)=>{const s=Math.sin(t*Math.PI)*m,air=t>.38?Math.max(0,Math.sin((t-.38)/.62*Math.PI)):0;a.bodyMesh.scale.set(1+s*.13,1-s*.17,1+s*.13);a.animalGroup.position.y+=air*.25*m;a.leftLeg.rotation.y=s*.24;a.rightLeg.rotation.y=-s*.24;a.leftLeg.rotation.x=a.rightLeg.rotation.x=-air*.38*m;a.leftArm.rotation.z=-s*.45;a.rightArm.rotation.z=s*.45;}},
   dog:{id:'dogPlayBow',fn:(a,t,m)=>{const s=Math.sin(t*Math.PI)*m;a.bodyMesh.rotation.x=s*.25;a.headGroup.rotation.x=s*.22;a.rightArm.rotation.x=-s*.65;a.tailGroup.rotation.y=Math.sin(t*Math.PI*10)*s*.72;}},
   dragon:{id:'dragonWingRise',fn:(a,t,m)=>{const s=Math.sin(t*Math.PI)*m;a.animalGroup.position.y+=s*.23;for(const [n,d]of [['Wing_L',-1],['Wing_R',1]]){const w=a.model.getObjectByName(n);if(w)w.rotation.y=d*(.18+s*.78);}a.headGroup.rotation.x=-s*.15;a.tailGroup.rotation.y=Math.sin(t*Math.PI*4)*s*.30;}},
   goldenDragon:{id:'goldenDragonCoil',fn:(a,t,m)=>{const s=Math.sin(t*Math.PI)*m;a.animalGroup.position.y+=s*.17;a.bodyMesh.rotation.z=Math.sin(t*Math.PI*3)*s*.12;a.tailGroup.rotation.y=Math.sin(t*Math.PI*3-.8)*s*.48;for(const [n,d]of [['Whisker_L',-1],['Whisker_R',1]]){const w=a.model.getObjectByName(n);if(w)w.rotation.y=d*s*.19;}}},

@@ -18,8 +18,8 @@ export function createTeddyModel(){
   const arm=pivot(root,s<0?'Arm_L':'Arm_R',[s*.26,.56,.01]);ellipsoid(arm,'Arm',fur,[s*.035,-.13,.02],[.11,.19,.10]);ellipsoid(arm,'Paw',cream,[s*.04,-.24,.09],[.08,.07,.04]);
   const leg=pivot(root,s<0?'Leg_L':'Leg_R',[s*.17,.18,0]);ellipsoid(leg,'Foot',fur,[0,-.10,.07],[.13,.10,.17]);ellipsoid(leg,'Foot_Pad',cream,[0,-.10,.215],[.08,.055,.015]);
  }
- const happy=ellipsoid(head,'Happy_Mouth',dark,[0,-.165,.29],[.07,.045,.02]);happy.visible=false;
- const tongue=ellipsoid(head,'Happy_Tongue',pink,[0,-.18,.31],[.03,.018,.01]);tongue.visible=false;
+ const happy=ellipsoid(head,'Happy_Mouth',dark,[0,-.165,.306],[.07,.045,.02]);happy.visible=false;
+ const tongue=ellipsoid(head,'Happy_Tongue',pink,[0,-.18,.322],[.03,.018,.01]);tongue.visible=false;
  const tail=pivot(root,'Tail',[0,.32,-.24]);ellipsoid(tail,'Tail_Puff',fur,[0,0,0],[.08,.08,.07]);
  const bow=pivot(root,'Bow',[0,.65,.235]);const ribbon=mat(0xd17466,.8);ellipsoid(bow,'Bow_Left',ribbon,[-.07,0,0],[.075,.045,.024]);ellipsoid(bow,'Bow_Right',ribbon,[.07,0,0],[.075,.045,.024]);ellipsoid(bow,'Bow_Knot',cream,[0,0,.02],[.028,.028,.02]);
  return root;
@@ -111,8 +111,8 @@ export function createWolfModel(){
  }
 
  for(const s of [-1,1]){
-  const brow=mesh(new RoundedBoxGeometry(.135,.034,.025,2,.008),ink,head,s<0?"Brow_L":"Brow_R",[s*.132,.155,.22]);
-  brow.rotation.z=-s*.06;
+  const brow=mesh(new RoundedBoxGeometry(.105,.030,.022,2,.008),ink,head,s<0?"Brow_L":"Brow_R",[s*.124,.155,.176]);
+  brow.rotation.set(0,s*.52,-s*.06);
   ellipsoid(head,"Wolf_Brow",ink,[s*.132,.155,.22],[.06,.015,.015]).visible=false;
  }
 
@@ -134,7 +134,7 @@ export function createWolfModel(){
  ellipsoid(head,"Wolf_Jaw",fur,[0,-.15,.20],[.15,.085,.16]);
  ellipsoid(head,"Wolf_Chin_Stubble",stubbleFur,[0,-.165,.21],[.145,.065,.145]);
 
- const scarGroup=pivot(head,"Face_Stitch",[.18,-.03,.235]);
+ const scarGroup=pivot(head,"Face_Stitch",[0.18,-.03,.235]);
  scarGroup.rotation.y=.35;
  curve(scarGroup,"Scar_Spine",[[-.03,.08,.005],[0,0,.01],[.035,-.08,.005]],.0032,scarLine);
  for(let i=0;i<4;i++){
@@ -142,13 +142,13 @@ export function createWolfModel(){
   curve(scarGroup,"Stitch_Cross_"+i,[[x-.018,y+.006,.015],[x+.018,y-.006,.015]],.003,scarLine);
  }
 
- const mouthGroup=pivot(head,"Wolf_Grin",[0,-.118,.345]);
- mesh(new RoundedBoxGeometry(.20,.030,.024,2,.010),white,mouthGroup,"Wolf_Grin_Teeth",[0,-.003,.005]);
- curve(mouthGroup,"Wolf_Mouth",[[-.13,.008,.01],[0,.005,.025],[.13,.008,.01]],.004,ink);
- curve(mouthGroup,"Wolf_Smile",[[-.13,.008,.01],[0,-.022,.022],[.13,.008,.01]],.004,ink);
- curve(mouthGroup,"Smile",[[-.13,.008,.01],[0,-.022,.022],[.13,.008,.01]],.004,ink);
+ const mouthGroup=pivot(head,"Wolf_Grin",[0,-.134,.352]);
+ const teethMesh=mesh(new RoundedBoxGeometry(.128,.024,.020,2,.008),white,mouthGroup,"Wolf_Grin_Teeth",[0,-.003,.006]);
+ curve(mouthGroup,"Wolf_Mouth",[[-.098,.010,-.022],[0,.006,.020],[.098,.010,-.022]],.004,ink);
+ curve(mouthGroup,"Wolf_Smile",[[-.098,.010,-.022],[0,-.020,.018],[.098,.010,-.022]],.004,ink);
+ curve(mouthGroup,"Smile",[[-.098,.010,-.022],[0,-.020,.018],[.098,.010,-.022]],.004,ink);
  for(const s of [-1,1]){
-  const fang=mesh(new THREE.ConeGeometry(.015,.038,12),white,mouthGroup,s<0?"Fang_L":"Fang_R",[s*.105,-.010,.022]);
+  const fang=mesh(new THREE.ConeGeometry(.013,.032,12),white,teethMesh,s<0?"Fang_L":"Fang_R",[s*.060,-.007,.008]);
   fang.rotation.x=Math.PI;
  }
 
@@ -161,11 +161,11 @@ export function createWolfModel(){
   curve(head,"Wolf_Stubble",[[x1,y1,z1],[x2,y2,z2]],.0028,ink);
  }
 
- const happy=pivot(head,"Happy_Mouth",[0,-.125,.348]);happy.visible=false;
- mesh(new RoundedBoxGeometry(.22,.038,.024,2,.010),white,happy,"Happy_Wolf_Teeth",[0,-.003,.005]);
- curve(happy,"Happy_Wolf_Arc",[[-.14,.010,.01],[0,-.026,.024],[.14,.010,.01]],.0045,ink);
+ const happy=pivot(head,"Happy_Mouth",[0,-.136,.352]);happy.visible=false;
+ mesh(new RoundedBoxGeometry(.134,.028,.020,2,.008),white,happy,"Happy_Wolf_Teeth",[0,-.003,.007]);
+ curve(happy,"Happy_Wolf_Arc",[[-.102,.010,-.022],[0,-.024,.018],[.102,.010,-.022]],.0045,ink);
  for(const s of [-1,1]){
-  const fang=mesh(new THREE.ConeGeometry(.018,.042,12),white,happy,s<0?"Happy_Fang_L":"Happy_Fang_R",[s*.112,-.014,.022]);
+  const fang=mesh(new THREE.ConeGeometry(.014,.034,12),white,happy,s<0?"Happy_Fang_L":"Happy_Fang_R",[s*.064,-.014,.012]);
   fang.rotation.x=Math.PI;
  }
 
@@ -245,6 +245,7 @@ export function createChaseModel(){
  for(const name of ['Cream_Chest','Cream_Muzzle','Cream_Forepaw','Cream_Hind_Toes','Cream_Tail_Tip'])root.traverse(o=>{if(o.name===name&&o.isMesh)o.material=tan;});
  const patch=root.getObjectByName('Honey_Eye_Patch');if(patch)patch.visible=false;
  const chest=root.getObjectByName('Cream_Chest');if(chest)chest.visible=false;
+ root.traverse(o=>{if(o.name==='Brow'&&o.isMesh)o.visible=false;});
  // 竖立牧羊犬耳朵，从帽檐两侧形成清楚的剪影。
  for(const side of ['L','R']){
   const earPivot=root.getObjectByName('Ear_'+side);earPivot.clear();earPivot.rotation.set(0,0,0);
@@ -309,14 +310,6 @@ export function createChaseModel(){
  return root;
 }
 // 《超级飞侠》（Super Wings）主角——乐迪（Jett）：
-// 官方 3D 原画与变形机甲深度重构：
-// 1. 彻底移除人形白肉脸、人形腮红与大头娃娃结构，回归纯正的红色喷气式飞机机器人！
-// 2. 挡风玻璃驾驶舱即眼睛视窗（Cockpit Windshield）：天蓝色流线弧形玻璃罩直接嵌双眼；
-// 3. 宝石蓝大眼睛、流线型红色机鼻、机腹下颚与亲切自信的飞行微笑嘴；
-// 4. 标志性黄色喷气进气口耳麦（带白色外环与红色小翼）、机顶红色背鳍与黄色警示灯；
-// 5. 鲜红机身配白色机腹、胸前金色超级飞侠飞翼徽章、后置双联装喷气尾喷口；
-// 6. 红色后掠主翼配白色翼梢、挂载亮黄色喷气涡轮引擎（黑涡轮前罩与银色喷管）；
-// 7. 白色机械手臂带红腕带、红色起落架滑行靴（靴侧嵌黄色机轮与黑色橡胶胎）。
 export function createJettModel(){
  const root=new THREE.Group();root.name='Jett_Airplane_Rig';
  const red=mat(0xeb2629,.30,{metalness:.15,roughness:.25}),
@@ -348,7 +341,6 @@ export function createJettModel(){
  ellipsoid(head,'Red_Airplane_Head',red,[0,0,0],[.33,.31,.30]);
 
  // 2.1 标志性天蓝色弧形大风挡驾驶舱（Cockpit Windshield Canopy）
- // 飞机的驾驶舱玻璃直接充当眼睛所在视窗，彻底告别人形大白脸！
  const windshield=ellipsoid(head,'Cockpit_Windshield',windshieldBlue,[0,.055,.195],[.27,.175,.145]);
  windshield.rotation.x=-.22;
  // 风挡流线高光弧带
@@ -358,22 +350,22 @@ export function createJettModel(){
  const browRim=ellipsoid(head,'Helmet_Brow',red,[0,.155,.215],[.275,.042,.115]);
  browRim.rotation.x=-.30;
 
- // 2.2 嵌入天蓝风挡玻璃的大眼睛（卡通机器大眼）
+ // 2.2 紧贴天蓝风挡玻璃外表面的大眼睛（避免被不透明风挡遮埋）
  const eyes=pivot(head,'Eyes',[0,0,0]);
  for(const s of [-1,1]){
-  const eye=pivot(eyes,s<0?'Eye_L':'Eye_R',[s*.115,.050,.265]);
-  eye.rotation.y=s*.08;
+  const eye=pivot(eyes,s<0?'Eye_L':'Eye_R',[s*.115,.050,.318]);
+  eye.rotation.set(-.18,s*.08,0);
   // 洁白透亮的大眼白
-  ellipsoid(eye,'Eye_White',eyeWhite,[0,0,0],[.066,.095,.026]);
+  ellipsoid(eye,'Eye_White',eyeWhite,[0,0,0],[.066,.095,.024]);
   // 乐迪标志性宝石蓝大虹膜
-  ellipsoid(eye,'Iris',eyeBlue,[0,-.005,.018],[.052,.074,.014]);
-  // 深邃纯黑大瞳孔
-  ellipsoid(eye,'Eye',dark,[0,-.008,.026],[.030,.045,.010]);
+  ellipsoid(eye,'Iris',eyeBlue,[0,-.005,.017],[.052,.074,.014]);
+  // 深邃纯黑大瞳孔（使用标准名 Pupil 以支持视线跟随）
+  ellipsoid(eye,'Pupil',dark,[0,-.008,.025],[.030,.045,.010]);
   // 双层清澈水珠高光
-  ellipsoid(eye,'Catchlight',white,[s*-.018,.028,.034],[.016,.020,.006]);
-  ellipsoid(eye,'Catchlight_Small',white,[s*.016,-.022,.032],[.008,.010,.004]);
-  // 机体红色飞行动感眉线
-  curve(head,s<0?'Brow_L':'Brow_R',[[s*.055,.145,.260],[s*.115,.165,.255],[s*.175,.135,.240]],.0065,red);
+  ellipsoid(eye,'Catchlight',white,[s*-.018,.028,.033],[.016,.020,.006]);
+  ellipsoid(eye,'Catchlight_Small',white,[s*.016,-.022,.031],[.008,.010,.004]);
+  // 机体红色飞行动感眉线（齐平在风挡眉檐表面）
+  curve(head,s<0?'Brow_L':'Brow_R',[[s*.055,.144,.306],[s*.115,.162,.302],[s*.175,.132,.284]],.0065,red);
  }
 
  // 2.3 风挡下方的红色流线前机鼻（Jet Nose Cone）
@@ -383,13 +375,13 @@ export function createJettModel(){
  // 2.4 机头下半部白色机腹下颚与微笑嘴（White Lower Fuselage Chin & Smile）
  const lowerChin=ellipsoid(head,'Lower_Fuselage_Chin',white,[0,-.135,.185],[.24,.125,.135]);
  lowerChin.rotation.x=.25;
- // 亲切开朗的飞机微笑嘴
- curve(head,'Smile',[[-.115,-.145,.275],[0,-.185,.285],[.115,-.145,.275]],.0075,dark);
- // 欢庆胜利开怀大笑（超大开朗机身笑弧，彻底告别人类黑洞与粉红肉舌）
- const happy=pivot(head,'Happy_Mouth',[0,-.155,.280]);happy.visible=false;
- curve(happy,'Happy_Smile_Arc',[[-.135,-.005,0],[-.06,-.040,.012],[0,-.046,.015],[.06,-.040,.012],[.135,-.005,0]],.009,dark);
- curve(happy,'Happy_Corner_L',[[-.135,-.005,0],[-.142,.015,-.002]],.0075,dark);
- curve(happy,'Happy_Corner_R',[[.135,-.005,0],[.142,.015,-.002]],.0075,dark);
+ // 亲切开朗的飞机微笑嘴（贴合 Lower_Fuselage_Chin 外表面）
+ curve(head,'Smile',[[-.115,-.145,.306],[0,-.185,.317],[.115,-.145,.306]],.0075,dark);
+ // 欢庆胜利开怀大笑（超大开朗机身笑弧，贴合表面）
+ const happy=pivot(head,'Happy_Mouth',[0,-.155,.314]);happy.visible=false;
+ curve(happy,'Happy_Smile_Arc',[[-.135,-.005,-.008],[-.06,-.040,.006],[0,-.046,.010],[.06,-.040,.006],[.135,-.005,-.008]],.009,dark);
+ curve(happy,'Happy_Corner_L',[[-.135,-.005,-.008],[-.142,.015,-.012]],.0075,dark);
+ curve(happy,'Happy_Corner_R',[[.135,-.005,-.008],[.142,.015,-.012]],.0075,dark);
 
  // 2.5 两侧标志性黄色喷气式进气口耳麦（Headset_Pod - 带白圈与红天线）
  for(const s of [-1,1]){
@@ -472,11 +464,8 @@ export function createJettModel(){
 
 export function createPeppaModel(){
  const root=new THREE.Group();root.name='Peppa_Pig_Rig';
- // 按官方卡通形象深度设计：经典吹风机头型、大圆头直接坐在红裙上（无脖子）、
- // 扁宽梯形红裙、细枝手臂水平外伸、细腿配黑扁鞋；双眼高聚拢、猪鼻上移前突。
  const pink=mat(0xf6aebb,.92),light=mat(0xffc9d4,.9),red=mat(0xd93442,.9),dark=mat(0x4a3038,.5),cheek=mat(0xef8ba3,.9),white=mat(0xfffdf8,.7),shoe=mat(0x352c31,.8);
- // 官方经典深洋红线条色与红润口腔色彩
- const smileMat=mat(0xba1d50,.85),mouthInnerMat=mat(0x8a1038,.9),tongueMat=mat(0xf58aa4,.9);
+ const smileMat=mat(0xba1d50,.85);
 
  // 扁宽梯形红裙：纸片人式的扁平正面，下摆外扩
  const body=pivot(root,'Torso',[0,.38,0]);
@@ -503,76 +492,72 @@ export function createPeppaModel(){
   ellipsoid(ear,'Inner_Ear',light,[0,.043,.022],[.024,.05,.008]);
  }
 
- // 官方动画原汁原味大微笑：深洋红大圆弯弧，两头带标志性微翘笑窝
- const smileGroup=pivot(head,'Pig_Smile',[-.025,-.10,.222]);
- smileGroup.rotation.set(-.12,.15,-.06);
+ // 官方动画原汁原味大微笑：深洋红大圆弯弧，紧贴 Pink_Pig_Head 曲面不陷入左侧也不右侧悬空
+ const smileGroup=pivot(head,'Pig_Smile',[-.025,-.10,.216]);
  const smileCurve=new THREE.CubicBezierCurve3(
-  new THREE.Vector3(-.09,.015,.002),
-  new THREE.Vector3(-.05,-.050,.002),
-  new THREE.Vector3(.03,-.045,.002),
-  new THREE.Vector3(.065,.018,.002)
+  new THREE.Vector3(-.085,.018,.010),
+  new THREE.Vector3(-.045,-.046,-.026),
+  new THREE.Vector3(.030,-.042,-.010),
+  new THREE.Vector3(.065,.020,.016)
  );
  mesh(new THREE.TubeGeometry(smileCurve,32,.0055,10,false),smileMat,smileGroup,'Smile_Arc');
  const leftCorner=new THREE.QuadraticBezierCurve3(
-  new THREE.Vector3(-.09,.015,.002),
-  new THREE.Vector3(-.098,.026,.002),
-  new THREE.Vector3(-.088,.036,.002)
+  new THREE.Vector3(-.085,.018,.010),
+  new THREE.Vector3(-.092,.028,.018),
+  new THREE.Vector3(-.082,.038,.022)
  );
  mesh(new THREE.TubeGeometry(leftCorner,12,.005,8,false),smileMat,smileGroup,'Smile_Corner_L');
  const rightCorner=new THREE.QuadraticBezierCurve3(
-  new THREE.Vector3(.065,.018,.002),
-  new THREE.Vector3(.075,.028,.002),
-  new THREE.Vector3(.068,.036,.002)
+  new THREE.Vector3(.065,.020,.016),
+  new THREE.Vector3(.073,.030,.020),
+  new THREE.Vector3(.066,.038,.022)
  );
  mesh(new THREE.TubeGeometry(rightCorner,12,.005,8,false),smileMat,smileGroup,'Smile_Corner_R');
- const stdSmile=pivot(head,'Smile',[-.025,-.10,.222]); // 兼容通用Smile节点
+ const stdSmile=pivot(head,'Smile',[-.025,-.10,.216]); // 兼容通用Smile节点
 
- // 官方原画线条表情系统：取消诡异的3D挖洞张嘴，纯靠嘴角上扬与下撇表达情感
  // ① 生气/被困/委屈（嘴角向下撇嘴倒弧 + 向下撇嘴窝）
- const frownGroup=pivot(head,'Pig_Frown',[-.025,-.10,.222]);
- frownGroup.rotation.set(-.12,.15,-.06);
+ const frownGroup=pivot(head,'Pig_Frown',[-.025,-.10,.216]);
  frownGroup.visible=false;
  const frownCurve=new THREE.CubicBezierCurve3(
-  new THREE.Vector3(-.085,-.022,.002),
-  new THREE.Vector3(-.045,.015,.002),
-  new THREE.Vector3(.035,.012,.002),
-  new THREE.Vector3(.060,-.020,.002)
+  new THREE.Vector3(-.082,-.020,-.024),
+  new THREE.Vector3(-.040,.016,.004),
+  new THREE.Vector3(.035,.014,.012),
+  new THREE.Vector3(.060,-.018,-.002)
  );
  mesh(new THREE.TubeGeometry(frownCurve,32,.0055,10,false),smileMat,frownGroup,'Frown_Arc');
  const leftFrownCorner=new THREE.QuadraticBezierCurve3(
-  new THREE.Vector3(-.085,-.022,.002),
-  new THREE.Vector3(-.092,-.032,.002),
-  new THREE.Vector3(-.084,-.040,.002)
+  new THREE.Vector3(-.082,-.020,-.024),
+  new THREE.Vector3(-.088,-.030,-.032),
+  new THREE.Vector3(-.080,-.038,-.036)
  );
  mesh(new THREE.TubeGeometry(leftFrownCorner,12,.005,8,false),smileMat,frownGroup,'Frown_Corner_L');
  const rightFrownCorner=new THREE.QuadraticBezierCurve3(
-  new THREE.Vector3(.060,-.020,.002),
-  new THREE.Vector3(.068,-.030,.002),
-  new THREE.Vector3(.062,-.038,.002)
+  new THREE.Vector3(.060,-.018,-.002),
+  new THREE.Vector3(.068,-.028,-.006),
+  new THREE.Vector3(.062,-.036,-.010)
  );
  mesh(new THREE.TubeGeometry(rightFrownCorner,12,.005,8,false),smileMat,frownGroup,'Frown_Corner_R');
 
  // ② 开心大笑/通关欢呼/说话（嘴角大幅高高扬起的招牌超大开朗笑弧）
- const happyGroup=pivot(head,'Happy_Mouth',[-.025,-.10,.222]);
- happyGroup.rotation.set(-.12,.15,-.06);
+ const happyGroup=pivot(head,'Happy_Mouth',[-.025,-.10,.216]);
  happyGroup.visible=false;
  const happySmileCurve=new THREE.CubicBezierCurve3(
-  new THREE.Vector3(-.098,.025,.002),
-  new THREE.Vector3(-.055,-.062,.002),
-  new THREE.Vector3(.035,-.056,.002),
-  new THREE.Vector3(.075,.028,.002)
+  new THREE.Vector3(-.090,.026,.016),
+  new THREE.Vector3(-.048,-.056,-.030),
+  new THREE.Vector3(.035,-.052,-.012),
+  new THREE.Vector3(.072,.028,.020)
  );
  mesh(new THREE.TubeGeometry(happySmileCurve,32,.006,10,false),smileMat,happyGroup,'Happy_Smile_Arc');
  const leftHappyCorner=new THREE.QuadraticBezierCurve3(
-  new THREE.Vector3(-.098,.025,.002),
-  new THREE.Vector3(-.108,.038,.002),
-  new THREE.Vector3(-.095,.050,.002)
+  new THREE.Vector3(-.090,.026,.016),
+  new THREE.Vector3(-.098,.038,.024),
+  new THREE.Vector3(-.086,.048,.030)
  );
  mesh(new THREE.TubeGeometry(leftHappyCorner,12,.0055,8,false),smileMat,happyGroup,'Happy_Corner_L');
  const rightHappyCorner=new THREE.QuadraticBezierCurve3(
-  new THREE.Vector3(.075,.028,.002),
-  new THREE.Vector3(.088,.040,.002),
-  new THREE.Vector3(.078,.052,.002)
+  new THREE.Vector3(.072,.028,.020),
+  new THREE.Vector3(.082,.040,.024),
+  new THREE.Vector3(.074,.050,.026)
  );
  mesh(new THREE.TubeGeometry(rightHappyCorner,12,.0055,8,false),smileMat,happyGroup,'Happy_Corner_R');
  const dummyTongue=pivot(happyGroup,'Happy_Tongue',[0,0,0]);dummyTongue.visible=false;
@@ -687,16 +672,16 @@ export function createThomasModel(){
  }
  // Nose
  ellipsoid(head,'Nose',gray,[0,-.03,.17],[.042,.052,.032]);
- // Smile
- curve(head,'Train_Smile',[[-.125,-.10,.16],[0,-.155,.178],[.125,-.10,.16]],.008,dark);
- // Happy mouth（亲切阳光的机车开怀大笑纹，告别吐红舌头）
- const happy=pivot(head,'Happy_Mouth',[0,-.125,.175]);happy.visible=false;
+ // Smile anchored flush onto Round_Train_Face
+ curve(head,'Train_Smile',[[-.125,-.10,.144],[0,-.155,.151],[.125,-.10,.144]],.008,dark);
+ // Happy mouth anchored flush onto Round_Train_Face
+ const happy=pivot(head,'Happy_Mouth',[0,-.125,.143]);happy.visible=false;
  curve(happy,'Happy_Train_Arc',[[-.14,.015,0],[0,-.045,.012],[.14,.015,0]],.009,dark);
  curve(happy,'Happy_Train_Cheek_L',[[-.14,.015,0],[-.15,.030,-.002]],.007,dark);
  curve(happy,'Happy_Train_Cheek_R',[[.14,.015,0],[.15,.030,-.002]],.007,dark);
  // Cheeks (subtle rosy cheeks)
  const cheekMat=mat(0xf0a090,.5);
- for(const s of [-1,1])ellipsoid(head,s<0?'Cheek_L':'Cheek_R',cheekMat,[s*.16,-.06,.155],[.035,.022,.008]);
+ for(const s of [-1,1])ellipsoid(head,s<0?'Cheek_L':'Cheek_R',cheekMat,[s*.16,-.06,.144],[.035,.022,.008]);
  // Bow (top decoration — placed on boiler, doubles as focus target)
  const bow=pivot(root,'Bow',[0,.72,.16]);
  // Tail (rear bunker)
@@ -822,18 +807,18 @@ export function createTayoModel(){
 
 export function createTriceratopsModel() {
  const root=new THREE.Group();root.name="Triceratops_Dino_Rig";
- const dinoOrange=mat(0xf59e0b,.88),   // 暖阳金橙色主色
-       bellyCream=mat(0xfffae0,.95),   // 柔软温和的香草奶黄腹部
-       frillOrange=mat(0xf97316,.88),  // 活力落日橙大颈盾
-       frillGold=mat(0xfde047,.90),    // 颈盾边缘亮金黄圆珠花边
-       spotYellow=mat(0xfef08a,.85),   // 颈盾与身上的明亮暖黄斑纹
-       spotCaramel=mat(0xd97706,.88),  // 焦糖暖褐背部斑点与甲片
-       hornIvory=mat(0xfffae8,.82,{roughness:.25}), // 温润光滑的象牙白犄角
-       beakGold=mat(0xfcd34d,.88),     // 角质小嘴
-       clawIvory=mat(0xfffde8,.85),    // 爪子
+ const dinoOrange=mat(0xf59e0b,.88),
+       bellyCream=mat(0xfffae0,.95),
+       frillOrange=mat(0xf97316,.88),
+       frillGold=mat(0xfde047,.90),
+       spotYellow=mat(0xfef08a,.85),
+       spotCaramel=mat(0xd97706,.88),
+       hornIvory=mat(0xfffae8,.82,{roughness:.25}),
+       beakGold=mat(0xfcd34d,.88),
+       clawIvory=mat(0xfffde8,.85),
        dark=mat(0x2d2420,.45),
        eyeDark=mat(0x212121,.9),
-       eyeIris=mat(0x1e3a8a,.8),       // 澄澈温和的深蓝眼珠
+       eyeIris=mat(0x1e3a8a,.8),
        mouthDark=mat(0x381520,.95),
        tonguePink=mat(0xf36e84,.88),
        blush=mat(0xff8a80,.55),
@@ -912,14 +897,14 @@ export function createTriceratopsModel() {
   ellipsoid(ear,"Frill_Ear_Flank",frillOrange,[0,0,0],[.045,.065,.025]);
  }
 
- // 微笑嘴巴与下颌 (Mouth / Smile / Happy_Mouth)
- const mouth=pivot(head,"Dino_Mouth",[0,-.17,.24]);
- curve(mouth,"Smile",[[-.09,.015,.02],[-.04,-.012,.035],[0,-.018,.04],[.04,-.012,.035],[.09,.015,.02]],.006,dark);
- curve(mouth,"Mouth",[[0,-.018,.04],[0,-.035,.04]],.005,dark);
+ // 微笑嘴巴与下颌（沿 Dino_Beak 下沿自然环抱，避免中间段被角质喙遮挡）
+ const mouth=pivot(head,"Dino_Mouth",[0,-.180,.265]);
+ curve(mouth,"Smile",[[-.085,.024,-.018],[-.042,-.005,.048],[0,-.012,.066],[.042,-.005,.048],[.085,.024,-.018]],.006,dark);
+ curve(mouth,"Mouth",[[0,-.012,.070],[0,-.026,.070]],.005,dark);
  // 自然下颌（与金橙色皮肤浑然一体，消除厚重的人类浅色下唇突兀感）
  ellipsoid(head,"Dino_Lower_Jaw",dinoOrange,[0,-.192,.205],[.088,.036,.068]);
- const happy=pivot(mouth,"Happy_Mouth",[0,-.012,.03]);happy.visible=false;
- ellipsoid(happy,"Happy_Cavity",mouthDark,[0,0,0],[.068,.030,.012]);
+ const happy=pivot(mouth,"Happy_Mouth",[0,-.012,.062]);happy.visible=false;
+ ellipsoid(happy,"Happy_Cavity",mouthDark,[0,0,0],[.058,.025,.012]);
 
  // 四肢粗壮稳健小恐龙腿 (Arm_L/R 前腿, Leg_L/R 后腿)
  for(const s of [-1,1]){
@@ -969,28 +954,28 @@ export function createKrashyModel() {
   // 1. 经典圆滚滚气球身体 (纯正《瑞奇宝宝》极简圆球幼态身躯)
   const body = pivot(root, "Torso", [0, .44, 0]);
   ellipsoid(body, "Krashy_Ball_Body", skyBlue, [0, 0, 0], [.35, .35, .33]);
-  // 保持 Krashy_Belly_Spot 节点满足回归测试与动画结构，颜色融入纯正天蓝，告别突兀大白肚皮
+  // 保持 Krashy_Belly_Spot 节点满足回归测试与动画结构
   ellipsoid(body, "Krashy_Belly_Spot", skyBlue, [0, -.06, .22], [.20, .19, .05]);
 
-  // 2. 头部与面部特征 (Head pivot)
-  const head = pivot(root, "Head", [0, .50, .04]);
+  // 2. 头部与面部特征（与球心同心对齐，旋转不会脱离球体；五官紧贴球面）
+  const head = pivot(root, "Head", [0, .44, 0]);
   for (const s of [-1, 1]) {
-    ellipsoid(head, s < 0 ? "Krashy_Cheek_L" : "Krashy_Cheek_R", blush, [s * .18, -.03, .27], [.046, .032, .012]);
+    ellipsoid(head, s < 0 ? "Krashy_Cheek_L" : "Krashy_Cheek_R", blush, [s * .18, .03, .280], [.046, .032, .012]);
   }
 
-  // 标志性长而圆润的纯净长兔耳 (Ear_L, Ear_R) - 极简流线，告别分节碎裂
+  // 标志性长而圆润的纯净长兔耳 (Ear_L, Ear_R)
   for (const s of [-1, 1]) {
-    const ear = pivot(head, s < 0 ? "Ear_L" : "Ear_R", [s * .115, .27, -.01]);
+    const ear = pivot(head, s < 0 ? "Ear_L" : "Ear_R", [s * .115, .33, .03]);
     ear.rotation.z = s * -.10;
     ear.rotation.x = -.03;
     ellipsoid(ear, "Ear_Outer", skyBlue, [0, .20, 0], [.058, .21, .042]);
     ellipsoid(ear, "Ear_Inner", innerBlue, [0, .18, .018], [.036, .16, .015]);
   }
 
-  // 纯真大黑眼睛 (Eyes) - 纯真圆润，无多余眼睫毛杂线，带双圆清澈水珠高光
+  // 纯真大黑眼睛 (Eyes)
   const eyes = pivot(head, "Eyes", [0, 0, 0]);
   for (const s of [-1, 1]) {
-    const eye = pivot(eyes, s < 0 ? "Eye_L" : "Eye_R", [s * .11, .07, .27]);
+    const eye = pivot(eyes, s < 0 ? "Eye_L" : "Eye_R", [s * .11, .13, .295]);
     eye.rotation.y = s * .12;
     ellipsoid(eye, "Eye_White", creamWhite, [0, 0, 0], [.052, .064, .022]);
     ellipsoid(eye, "Pupil", darkPupil, [s * .004, -.004, .012], [.036, .045, .012]);
@@ -999,25 +984,25 @@ export function createKrashyModel() {
   }
 
   // 软萌小圆粉鼻 (Krashy_Nose)
-  ellipsoid(head, "Krashy_Nose", nosePink, [0, .012, .322], [.024, .018, .018]);
+  ellipsoid(head, "Krashy_Nose", nosePink, [0, .072, .325], [.024, .018, .018]);
 
-  // 纯真微笑小嘴与标志性小兔牙 (Smile / Mouth / Krashy_Teeth)
-  const mouth = pivot(head, "Krashy_Mouth", [0, -.065, .292]);
-  curve(mouth, "Smile", [[-.060, .012, .02], [-.03, -.008, .028], [0, -.012, .030], [.03, -.008, .028], [.060, .012, .02]], .005, darkPupil);
+  // 纯真微笑小嘴与标志性小兔牙（紧贴 Krashy_Ball_Body 表面）
+  const mouth = pivot(head, "Krashy_Mouth", [0, -.005, .300]);
+  curve(mouth, "Smile", [[-.060, .012, .020], [-.03, -.008, .028], [0, -.012, .030], [.03, -.008, .028], [.060, .012, .020]], .005, darkPupil);
   curve(mouth, "Mouth", [[0, .01, .028], [0, -.012, .030]], .004, darkPupil);
 
-  // 跳跳最标志性的两颗软萌小白兔门牙！
-  const teeth = pivot(mouth, "Krashy_Teeth", [0, -.012, .032]);
+  // 跳跳最标志性的两颗软萌小白兔门牙
+  const teeth = pivot(mouth, "Krashy_Teeth", [0, -.012, .030]);
   for (const s of [-1, 1]) {
     ellipsoid(teeth, s < 0 ? "Tooth_L" : "Tooth_R", creamWhite, [s * .013, -.008, 0], [.011, .014, .006]);
   }
 
-  // 得到能量时只换成更大的线条笑口；保留门牙，避免深色填充被看成厚嘴唇。
-  const happy = pivot(mouth, "Happy_Mouth", [0, -.015, .022]);
+  // 得到能量时换成更大的线条笑口；紧贴球面不悬空
+  const happy = pivot(mouth, "Happy_Mouth", [0, -.015, .004]);
   happy.visible = false;
-  curve(happy, "Happy_Smile_Arc", [[-.068, .019, .008], [-.040, -.003, .026], [0, -.018, .030], [.040, -.003, .026], [.068, .019, .008]], .005, darkPupil);
+  curve(happy, "Happy_Smile_Arc", [[-.068, .019, .012], [-.040, -.003, .024], [0, -.018, .028], [.040, -.003, .024], [.068, .019, .012]], .005, darkPupil);
 
-  // 3. 极简软萌幼儿小手 (Arm_L, Arm_R) - 纯净天蓝小手滴，告别多余白手心垫
+  // 3. 极简软萌幼儿小手 (Arm_L, Arm_R)
   for (const s of [-1, 1]) {
     const arm = pivot(root, s < 0 ? "Arm_L" : "Arm_R", [s * .27, .44, .04]);
     arm.rotation.z = s * -.25;
@@ -1025,7 +1010,7 @@ export function createKrashyModel() {
     ellipsoid(arm, "Krashy_Paw", skyBlue, [s * .05, -.16, .05], [.062, .062, .062]);
   }
 
-  // 4. 极简圆润幼儿小短脚 (Leg_L, Leg_R) - 纯净天蓝小肉脚，告别多余白脚垫
+  // 4. 极简圆润幼儿小短脚 (Leg_L, Leg_R)
   for (const s of [-1, 1]) {
     const leg = pivot(root, s < 0 ? "Leg_L" : "Leg_R", [s * .15, .18, .02]);
     ellipsoid(leg, "Krashy_Foot", skyBlue, [0, -.10, .05], [.090, .060, .13]);
@@ -1035,7 +1020,7 @@ export function createKrashyModel() {
   const tail = pivot(root, "Tail", [0, .38, -.27]);
   ellipsoid(tail, "Krashy_Tail_Pom", creamWhite, [0, 0, -.05], [.085, .085, .085]);
 
-  // 6. 保留 Bow pivot 维持骨骼挂载兼容，移除胸前多余假勋章与假领结，回归动画极简纯净球形
+  // 6. 保留 Bow pivot 维持骨骼挂载兼容
   pivot(root, "Bow", [0, .48, .31]);
 
   return root;

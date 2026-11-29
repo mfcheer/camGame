@@ -32,25 +32,25 @@ export function createExcavatorModel(){
   box(head,'Cab_Roof',yellow,[-.045,.30,-.055],[.61,.14,.58],.065);
   box(head,'Cab_Shell',cream,[-.045,.075,-.055],[.60,.47,.57],.12);
   box(head,'Windshield',glass,[-.045,.115,.244],[.48,.33,.028],.073);
-  box(head,'Windshield_Shine',white,[-.19,.19,.264],[.035,.12,.008],.012);
+  box(head,'Windshield_Shine',white,[-.19,.19,.256],[.035,.12,.008],.012);
   box(head,'Side_Window',glass,[-.351,.10,-.055],[.018,.24,.37],.008);
   const eyes=pivot(head,'Eyes',[0,0,0]);
   for(const s of [-1,1]){
-    const eye=pivot(eyes,s<0?'Eye_L':'Eye_R',[s*.135-.045,.115,.274]);
+    const eye=pivot(eyes,s<0?'Eye_L':'Eye_R',[s*.135-.045,.115,.260]);
     ellipsoid(eye,'Eye_White',white,[0,0,0],[.074,.091,.026]);
     ellipsoid(eye,'Pupil',ink,[s*.012,-.006,.025],[.038,.055,.015]);
     ellipsoid(eye,'Catchlight',white,[s*.002-.012,.020,.037],[.013,.017,.007]);
     const ear=pivot(head,s<0?'Ear_L':'Ear_R',[s*.23-.045,.31,.02]);
     ellipsoid(ear,'Roof_Light',s<0?light:pink,[0,.025,0],[.05,.05,.05]);
   }
-  curve(head,'Smile',[[-.15,.005,.29],[-.07,-.032,.302],[.01,-.032,.302],[.08,.008,.29]],.009,ink);
+  curve(head,'Smile',[[-.15,.005,.258],[-.07,-.032,.260],[.01,-.032,.260],[.08,.008,.258]],.009,ink);
   // 欢庆开怀大笑（工程车开朗笑弧，告别突兀的人类肉感舌头）
-  const happy=pivot(head,'Happy_Mouth',[-.04,-.018,.295]);happy.visible=false;
-  curve(happy,'Excavator_Happy_Arc',[[-.13,.015,0],[0,-.032,.008],[.13,.015,0]],.0095,ink);
+  const happy=pivot(head,'Happy_Mouth',[-.04,-.018,.256]);happy.visible=false;
+  curve(happy,'Excavator_Happy_Arc',[[-.13,.015,0],[0,-.032,.005],[.13,.015,0]],.0095,ink);
   curve(happy,'Excavator_Happy_L',[[-.13,.015,0],[-.14,.028,-.002]],.007,ink);
   curve(happy,'Excavator_Happy_R',[[.13,.015,0],[.14,.028,-.002]],.007,ink);
-  ellipsoid(head,'Cheek_L',pink,[-.248,-.005,.28],[.052,.023,.009]);
-  ellipsoid(head,'Cheek_R',pink,[.165,-.005,.28],[.052,.023,.009]);
+  ellipsoid(head,'Cheek_L',pink,[-.248,-.005,.258],[.052,.023,.009]);
+  ellipsoid(head,'Cheek_R',pink,[.165,-.005,.258],[.052,.023,.009]);
   const badge=pivot(root,'Bow',[-.29,.57,.325]);
   ellipsoid(badge,'Star_Badge',cream,[0,0,0],[.07,.07,.02]);
   ellipsoid(badge,'Badge_Centre',gold,[0,0,.018],[.029,.029,.01]);

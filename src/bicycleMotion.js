@@ -30,7 +30,7 @@ export function resetBicycle(a) {
 export function bicycleCircle(a, t, m) {
   // 招牌庆祝一「双轮画圈」：原地缓慢滚动一小段弧线，前轮先转、后轮跟上，车把带动篮筐回望玩家。画面能看到两只轮子一起工作。
   const s = Math.sin(t * Math.PI) * m;
-  rollBicycleWheels(a, -t * Math.PI * 4 * m);
+  rollBicycleWheels(a, t * Math.PI * 4 * m);
   setBicycleFork(a, Math.sin(t * Math.PI * 2) * 0.16 * m);
   setBicycleBell(a, Math.sin(t * Math.PI * 4) * 0.12 * m);
   a.headGroup.rotation.y = -0.65 - s * 0.12;
@@ -52,7 +52,7 @@ export function bicycleDance(a, t, m) {
 export function bicycleDeparture(a, t, m) {
   // 专属收尾「勇敢出发」：两轮同时加速，车身微微前探，铃铛向上轻点，眉眼舒展后回到中立位。
   const s = Math.sin(t * Math.PI) * m;
-  rollBicycleWheels(a, -t * Math.PI * 8 * m);
+  rollBicycleWheels(a, t * Math.PI * 8 * m);
   a.model.rotation.x = -s * 0.045;
   const bell = a.model.getObjectByName('Bell');
   if (bell) bell.rotation.x = -s * 0.18;
